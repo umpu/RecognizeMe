@@ -7,13 +7,15 @@
     </picture>
   </p>
   <h1 align="center">RecognizeMe</h1>
-  <p><a href="README.md">English</a> | 简体中文</p>
+  <p><a href="README.en.md">English</a> | <strong>简体中文</strong> | <a href="README.md">Русский</a></p>
   <p>
     <a href="https://trendshift.io/repositories/392214?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-392214" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/392214/daily?language=Swift" alt="RyouDYFZ%2FRecognizeMe | Trendshift" width="250" height="55"/></a>
   </p>
 </div>
 
-RecognizeMe 是一款运行在 Apple Silicon Mac 上的本地锁屏面容识别应用。
+RecognizeMe 是一款运行在 Apple Silicon Mac 上的本地面容识别应用：识别到本人后自动填入已保存的登录密码，适用于锁屏、系统授权对话框（安装器、系统设置、管理员授权、钥匙串）以及可选的 PAM 生物识别 `sudo`。
+
+> **本仓库是 fork。** 基于 [RyouDYFZ/RecognizeMe](https://github.com/RyouDYFZ/RecognizeMe) v1.2.2。本 fork 的改动：Xcode 工程改为经典 `project.pbxproj`，用 Xcode 26.3 构建，部署目标仍为 macOS 15.0（运行和构建都不需要 macOS 26）；新增系统授权对话框中的面容识别，以及可选的 PAM 生物识别 `sudo`（`Tools/PAM/`）；构建使用维护者自己的 Personal Team 签名，**未公证**。
 
 ## 界面预览
 
@@ -67,6 +69,8 @@ Mac 锁屏后，RecognizeMe 会检查摄像头与无障碍权限、已录入模�
 
 识别匹配后，RecognizeMe 会确认当前焦点位于 `loginwindow` 的密码框且输入框为空，再从本机钥匙串读取密码，以逐字符 Unicode 事件输入并按下回车完成解锁。如果检测到不匹配的人脸，提示条会静默水平抖动，并在解锁、熄屏或触发连续失败上限之前继续扫描；画面中无人脸时不会计入失败次数，超时后会自动关闭摄像头。
 
+开启 **授权对话框** 后，即使桌面处于解锁状态，RecognizeMe 也会监听 macOS 的密码输入对话框（例如安装软件、解锁钥匙串或确认系统更改时）。屏幕顶部会出现一个小提示条，人脸经过同样的双重判定，匹配后会把钥匙串中的密码逐字符输入该对话框。该对话框必须是位于最前方的 Apple `SecurityAgent` 且密码框为空；关闭对话框、锁屏或你已经开始手动输入，都会立即取消本次尝试，不会重试，并关闭摄像头。
+
 ### 设置项
 
 所有日常选项都在 **系统设置** > **RecognizeMe** 中管理：
@@ -75,6 +79,7 @@ Mac 锁屏后，RecognizeMe 会检查摄像头与无障碍权限、已录入模�
 |---|---|
 | **使用 RecognizeMe 解锁 Mac** | 锁屏识别代理总开关 |
 | **锁屏后延迟解锁** | 默认开启。手动锁屏后需先离开（连续无人脸 ≥ 1.5 秒）再返回，或按任意键／点击鼠标才会解锁，避免锁屏后立刻解锁；睡眠唤醒仍直接解锁 |
+| **授权对话框** | 默认关闭。桌面解锁状态下监听 macOS 的密码输入对话框，识别到本人脸后自动填入密码。只有当最前方窗口是 Apple 的 `SecurityAgent`（校验代码签名）、密码框为空且你尚未手动输入时才会输入。已经输入过密码的对话框在 5 秒内不会再次自动填写，避免密码被反复重试并计入账户的失败次数（如果对话框仍未关闭，请手动输入） |
 | **主要人脸 / 替用人脸** | 点击可重新录入，悬停点击 `×` 可移除；移除主要人脸时，已录入的替用人脸会自动保留为主要人脸 |
 | **密码** | 更改或移除保存在本机钥匙串中的登录密码 |
 | **连续识别失败上限** | 连续不匹配次数达到上限（`1`–`10` 次，默认 `5` 次）后进入保护锁定，交还密码输入 |
@@ -88,7 +93,7 @@ Mac 锁屏后，RecognizeMe 会检查摄像头与无障碍权限、已录入模�
 
 RecognizeMe 的全部人脸识别、活体防伪、模板加密与钥匙串托管都在本机离线完成，不会上传生物特征、日志、崩溃报告或使用统计。唯一的联网请求是通过 Sparkle 2 检查 GitHub Releases 上的 EdDSA 签名更新源（`appcast.xml`，启动时及每 24 小时后台检查，或点击 **系统设置** > **RecognizeMe** 底部的 **检查更新…** 手动触发；已关闭系统画像上报）。录入时的原始人脸裁图仅存在于内存中，不会写入磁盘；落盘的只有经 AES-256-GCM 加密的模板文件。
 
-锁屏识别仅允许使用 Mac 或 Apple 显示器内置物理摄像头（拒绝虚拟摄像头扩展），并结合内置 CoreML 神经网络活体防伪模型（`AntiSpoofLiveness`）、多帧一致性与静态帧冻结检测；但由于普通 2D RGB 摄像头不含红外结构光深度传感器，无边框高清屏幕重放或高仿真 3D 面具仍可能带来物理仿冒风险。在携带描述文件签名时，密钥与托管登录密码保存在受安全隔区保护的 Data Protection 钥匙串（`ThisDeviceOnly`，不同步 iCloud），无描述文件的本地构建则回退至按应用签名隔离的本机登录钥匙串。它只是锁屏便利工具，不是 Touch ID、FileVault 或系统密码的替代品，也与 Apple 无任何关联。
+锁屏识别仅允许使用 Mac 或 Apple 显示器内置物理摄像头（拒绝虚拟摄像头扩展），并结合内置 CoreML 神经网络活体防伪模型（`AntiSpoofLiveness`）、多帧一致性与静态帧冻结检测；但由于普通 2D RGB 摄像头不含红外结构光深度传感器，无边框高清屏幕重放或高仿真 3D 面具仍可能带来物理仿冒风险。桌面解锁状态下，只有当焦点窗口属于 Apple 的 `SecurityAgent`（按代码签名校验）且位于最前方时才会向其输入密码，其他进程一律拒绝。在携带描述文件签名时，密钥与托管登录密码保存在受安全隔区保护的 Data Protection 钥匙串（`ThisDeviceOnly`，不同步 iCloud），无描述文件的本地构建则回退至按应用签名隔离的本机登录钥匙串。它只是锁屏便利工具，不是 Touch ID、FileVault 或系统密码的替代品，也与 Apple 无任何关联。
 
 ## 常见问题
 
@@ -99,6 +104,30 @@ macOS 在首次输入密码进入桌面之前不会启动用户级后台代理�
 ### 已经在密码框里打字时不会自动输入
 
 为了避免覆盖手动输入或误输入到其他窗口，只要检测到用户正在手动输入密码或焦点不在 `loginwindow` 密码框，RecognizeMe 就会直接放弃注入（开启 **锁屏后延迟解锁** 时，单次用于触发解锁的按键会被自动清理，继续键入密码仍会立即避让）。手动清空密码框或继续输完密码即可。
+
+### 系统密码对话框没有自动填写
+
+**授权对话框** 只会服务于 Apple 的 `SecurityAgent` 所属窗口。如果识别条已经出现、人脸也通过了，但密码没有输进去，请按顺序检查：
+
+1. **系统设置** > **RecognizeMe**：确认 **使用 RecognizeMe 解锁 Mac** 与 **授权对话框** 两个开关都已打开。后一个开关默认关闭，且在主开关关闭时不可用。
+2. 确认该对话框确实来自系统——安装程序、钥匙串或系统更改授权。其他应用、浏览器和应用商店自行绘制的密码框都会被拒绝，这是设计如此。
+3. 让对话框保持在前台且密码框为空：焦点移开、关掉对话框或自己开始输入都会取消本次尝试，且不会重试。
+4. 在对话框显示时运行只读诊断脚本：
+
+```bash
+bash Tools/AuthorizationPromptVerification/probe_live_prompt.sh
+```
+
+它会打印无障碍接口对当前焦点元素的可见信息，以及该对话框被接受或拒绝的原因，不会读取任何输入内容：
+
+| 输出 | 含义 |
+|---|---|
+| `probe = prompt owner=securityAgent pid=…` | 对话框对 RecognizeMe 可见且已被接受；此后失败属于摄像头、模型或钥匙串问题 |
+| `probe = none` | 当前焦点元素不是可信且位于前台的 `SecurityAgent` 密码框——点一下密码框再运行一次 |
+| `probe = unavailable` | 运行该脚本的进程没有获得无障碍权限 |
+| `resolvedOwner = nil` | 前台进程不是 Apple 签名的 `SecurityAgent` / `loginwindow` |
+
+该脚本是独立的临时二进制，macOS 会把它当作另一个 App，即使 RecognizeMe 已有权限也可能被拒绝——按提示授予即可；也可以只看 `-- owner resolution by pid` 那部分，它仅检查代码签名，完全不需要无障碍权限。
 
 ### 故障排查
 
@@ -181,7 +210,7 @@ git lfs pull
 git submodule update --init --recursive
 ```
 
-`RecognizeMe.xcodeproj/project.xcproj` 使用 Xcode 27 JSON 工程格式和 macOS 26/27 SDK API，本地编译需要 Xcode 27 及以上版本：
+`RecognizeMe.xcodeproj/project.pbxproj` 是经典 Xcode 工程（`objectVersion = 56`），用 **Xcode 26.3 及以上版本**即可构建（已在 macOS 15.8.1 + Xcode 26.3 上验证，构建不需要 macOS 26，应用部署目标为 macOS 15.0）。Xcode 27 JSON 规格 `RecognizeMe.xcodeproj/project.xcproj` 保留为构建设置、脚本阶段与本地化清单的来源，`Tools/Backport/generate_xcode26_project.py` 由它生成 `.pbxproj`：
 
 ```bash
 xcodebuild -project RecognizeMe.xcodeproj -scheme RecognizeMe -configuration Release build

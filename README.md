@@ -3,176 +3,246 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/app-icon-dark.png">
       <source media="(prefers-color-scheme: light)" srcset="docs/app-icon-light.png">
-      <img src="docs/app-icon-light.png" alt="RecognizeMe App Icon" width="144" height="144">
+      <img src="docs/app-icon-light.png" alt="Значок приложения RecognizeMe" width="144" height="144">
     </picture>
   </p>
   <h1 align="center">RecognizeMe</h1>
-  <p>English | <a href="README.zh-Hans.md">简体中文</a></p>
+  <p><a href="README.en.md">English</a> | <a href="README.zh-Hans.md">简体中文</a> | <strong>Русский</strong></p>
   <p>
     <a href="https://trendshift.io/repositories/392214?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-392214" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/392214/daily?language=Swift" alt="RyouDYFZ%2FRecognizeMe | Trendshift" width="250" height="55"/></a>
   </p>
 </div>
 
-RecognizeMe is a local lock-screen face recognition app for Apple Silicon Macs.
+RecognizeMe узнаёт ваше лицо и подставляет сохранённый пароль входа вместо ручного набора. Всё работает на этом Mac, без облака и аккаунтов.
 
-## Screenshots
+- **Экран блокировки** — из «чёлки» выезжает HUD, камера проверяет лицо и вводит пароль.
+- **Системные диалоги пароля** — установщик, Системные настройки, права администратора, Связка ключей: вместо набора пароля достаточно посмотреть в камеру.
+- **`sudo` в Терминале** — по желанию, отдельной установкой: `sudo` не спросит пароль, если узнает вас.
 
-![RecognizeMe face enrollment overview on macOS](docs/screenshots/enrollment-desktop.jpg)
+Распознавание, проверка на подделку и хранение шаблонов идут локально: кадры и биометрия никуда не отправляются.
 
-| Notch Enrollment HUD | Setup Window |
+> **Это форк [RyouDYFZ/RecognizeMe](https://github.com/RyouDYFZ/RecognizeMe).** Сборки подписаны Personal Team мейнтейнера и **не нотаризованы**, поэтому при установке разрешите приложение в «Системных настройках» → «Конфиденциальность и безопасность» (или правый клик → «Открыть»). Что изменено и как всё устроено — в разделе «Подробно» ниже.
+
+## Что нужно
+
+Mac с Apple Silicon и встроенной камерой под управлением macOS 15 или новее. macOS 26 не нужна: приложение собрано и проверено вживую на macOS 15.8.1 с Xcode 26.3, целевая версия системы — 15.0. На macOS 26 и новее кольцо настройки и кнопки получают стиль Liquid Glass, на macOS 15 используется согласованный полупрозрачный вариант; на распознавание это не влияет.
+
+## Установка
+
+Скачайте `.pkg` со [страницы релизов](https://github.com/RyouDYFZ/RecognizeMe/releases) и запустите установщик. Он кладёт на Mac два бандла:
+
+- `/Applications/RecognizeMe.app` — фоновый агент экрана блокировки и окно настройки;
+- `/Library/PreferencePanes/RecognizeMe.prefPane` — панель в **Системных настройках** > **RecognizeMe**.
+
+При первой установке окно настройки открывается само. При обновлении шаблоны лиц и пароль в Связке ключей сохраняются, а фоновый агент перезапускается.
+
+## Первая настройка
+
+1. Включите **Автоматически открывать RecognizeMe при входе**, если приложение должно работать после перезагрузки.
+2. Выдайте разрешения **Камера** и **Универсальный доступ**.
+3. Сохраните пароль входа в macOS в локальной Связке ключей.
+4. Зарегистрируйте **Основное лицо**, следуя кольцу положения головы на экране. Позже можно добавить одно **Альтернативное лицо** — например, в очках или при другом освещении.
+
+## Повседневное использование
+
+Когда вы блокируете Mac, RecognizeMe проверяет разрешения, шаблон лица и пароль в Связке ключей, после чего включает камеру. Лицо совпало — пароль вводится посимвольно в поле `loginwindow` и нажимается Return. Чужое лицо — HUD качается по горизонтали и продолжает искать вас; отсутствие лица в кадре неудачной попыткой не считается, а по тайм-ауту простоя камера выключается.
+
+**Отложить разблокировку после блокировки экрана** включено по умолчанию: если вы заблокировали Mac вручную, сидя за ним, приложение не откроет его сразу обратно — сначала нужно отойти (1,5 с без лица) и вернуться либо нажать клавишу или кликнуть мышью. Пробуждение от сна и выход из заставки разблокируют сразу.
+
+С включёнными **Окнами авторизации** тот же HUD появляется над системным диалогом пароля: установка программы, разблокировка связки ключей, подтверждение изменения системы. Принимается только переднее окно Apple `SecurityAgent` с пустым полем пароля; закрытие диалога, блокировка экрана или начало ручного ввода отменяют попытку без повторов.
+
+## Где работает, а где нет
+
+| Место | Что происходит |
+|---|---|
+| Экран блокировки и заставка | разблокировка по лицу |
+| Установщик, Системные настройки, права администратора, Связка ключей | пароль подставляется в системный диалог |
+| `sudo` в Терминале | только если установлен необязательный хук PAM |
+| Вход в FileVault до загрузки, WebAuthn/ключи доступа, Apple Pay, окно после выхода из системы | не работает и не может работать: пользовательского агента ещё нет либо система не спрашивает пароль |
+
+## Удаление
+
+**Системные настройки** > **RecognizeMe** → **Удалить RecognizeMe…** внизу. После одного запроса пароля администратора приложение останавливает агент, удаляет оба бандла, стирает `~/Library/Application Support/RecognizeMe/` и записи в Связке ключей.
+
+## Скриншоты
+
+![Обзор настройки распознавания лица в RecognizeMe на macOS](docs/screenshots/enrollment-desktop.jpg)
+
+| HUD настройки у «чёлки» | Окно настройки |
 | :---: | :---: |
-| <img src="docs/screenshots/notch-enrollment-hud.png" alt="Notch enrollment HUD" width="356"> | <img src="docs/screenshots/setup-window.png" alt="Setup window" width="300"> |
+| <img src="docs/screenshots/notch-enrollment-hud.png" alt="HUD настройки у чёлки" width="356"> | <img src="docs/screenshots/setup-window.png" alt="Окно настройки" width="300"> |
 
-![RecognizeMe preference pane in System Settings](docs/screenshots/system-settings.png)
+![Панель RecognizeMe в Системных настройках](docs/screenshots/system-settings.png)
 
-## System Requirements
+<details>
+<summary><b>Подробно: настройки, безопасность, устройство, сборка из исходников</b></summary>
 
-RecognizeMe requires an Apple Silicon Mac with a camera running macOS 15 or later.
+## Все настройки
 
-macOS 26+ uses Liquid Glass styling for the enrollment ring and setup buttons; macOS 15 uses a matching translucent fallback.
+Все повседневные параметры находятся в **Системных настройках** > **RecognizeMe**:
 
-## Installation
+| Параметр | Поведение |
+|---|---|
+| **Использовать RecognizeMe для разблокировки Mac** | Главный переключатель агента экрана блокировки |
+| **Отложить разблокировку после блокировки экрана** | Включён по умолчанию. После ручной блокировки Mac ждёт, пока вы отойдёте (≥ 1,5 с без лица) и вернётесь, либо нажмёте клавишу / кликнете мышью, и только потом разблокирует; пробуждение от сна по-прежнему разблокирует сразу |
+| **Окна авторизации** | Выключен по умолчанию. Пока рабочий стол разблокирован, следит за диалогом пароля macOS и подставляет пароль после распознавания лица. Пароль вводится только когда диалог — переднее окно Apple `SecurityAgent` (проверяется по подписи кода), его поле пустое и вы ещё не начали печатать вручную. Диалогу, который уже получил пароль, повторно он не подставляется 5 секунд, поэтому отклонённый пароль не пробуется заново автоматически против вашей учётной записи (введите его сами, если диалог остался открыт) |
+| **Основное лицо / Альтернативное лицо** | Нажмите на лицо, чтобы зарегистрировать его заново, или наведите и нажмите `×`, чтобы удалить. При удалении основного лица альтернативное автоматически становится основным. |
+| **Пароль** | Изменение или удаление пароля входа, сохранённого в Связке ключей |
+| **Неудачных попыток до блокировки** | Сколько подряд неудачных попыток (`1`–`10`, по умолчанию `5`) допускается, прежде чем RecognizeMe заблокируется и уступит ручному вводу пароля |
+| **Запрашивать Touch ID или пароль через** | Необязательное окно повторной аутентификации (`Выкл.`, `15` / `30` / `45` минут, `1` час или `4` часа; по умолчанию `Выкл.`). Если включено, разблокировка по лицу приостанавливается, когда с момента последней ручной разблокировки по Touch ID или паролю (включая вход в систему) прошло указанное время — разблокировки по лицу таймер не сбрасывают, а HUD на экране блокировки показывает значок отпечатка и не включает камеру, пока вы снова не аутентифицируетесь по Touch ID или паролю |
+| **Тайм-аут простоя камеры на экране блокировки** | Останавливает камеру на забытом разблокированном экране блокировки (`1`, `2` или `5` минут; по умолчанию `2` минуты) |
+| **Постепенно обновлять шаблон лица после разблокировки** | По желанию обновляет отдельный «эволюционировавший» шаблон в коротком окне после подтверждённой разблокировки, чтобы подстраиваться под постепенные изменения внешности или освещения |
 
-You can download the latest `.pkg` installer from the [Releases page](https://github.com/RyouDYFZ/RecognizeMe/releases).
+Если постепенное обновление шаблона включено, исходный зарегистрированный шаблон никогда не перезаписывается. Обновления отклоняются, если их сходство с исходным шаблоном падает ниже настроенного порога защиты от ухода (`0,75`–`0,95`, по умолчанию `0,85`). Кнопка **Восстановить исходный** в любой момент стирает обновлённый шаблон и возвращает побитово исходную регистрацию.
 
-The installer places two bundles on your Mac:
+## Замечания по безопасности
 
-- `/Applications/RecognizeMe.app` (the background lock-screen agent and setup window)
-- `/Library/PreferencePanes/RecognizeMe.prefPane` (the pane under **System Settings** > **RecognizeMe**)
+Всё распознавание лиц, защита от подделки, шифрование шаблонов и работа со Связкой ключей выполняются локально на вашем Mac. RecognizeMe никогда не отправляет биометрию, журналы, отчёты о сбоях и телеметрию использования. Единственный исходящий сетевой запрос — проверка подписанного EdDSA канала обновлений Sparkle 2 (`appcast.xml`) в релизах GitHub (при запуске агента, раз в 24 часа или при нажатии **Проверить обновления…** внизу **Системных настроек** > **RecognizeMe**, с отключённым профилированием системы). Сырые вырезки лица остаются в памяти на время регистрации и никогда не пишутся на диск; сохраняются только шаблоны, зашифрованные AES-256-GCM.
 
-On a fresh install, the setup window opens automatically after installation finishes. Upgrades keep your existing face templates and Keychain password intact and restart the background agent.
+RecognizeMe использует обычное 2D-видео с RGB-камеры (на экране блокировки строго ограниченное встроенной камерой Mac или камерой дисплея Apple, виртуальные камеры отклоняются) вместе со встроенной нейросетевой моделью CoreML обнаружения атак предъявления (`AntiSpoofLiveness`), проверкой согласованности нескольких кадров и проверкой замороженных кадров; поскольку стандартные камеры Mac не имеют датчиков глубины и инфракрасного диапазона, безрамочные повторы видео с монитора высокой чёткости или 3D-маски всё ещё остаются риском предъявления. Диалоги пароля на разблокированном рабочем столе обслуживаются только когда окно в фокусе принадлежит Apple `SecurityAgent` (проверяется по подписи кода) и остаётся на переднем плане; любой другой процесс получает отказ. При подписи с провижинингом App ID RecognizeMe хранит ключи и переданный в залог пароль входа в защищённой Связке ключей (Data Protection, с поддержкой SEP: `ThisDeviceOnly`, без синхронизации через iCloud), а на локальных сборках без профиля — в объектах локальной Связки ключей, привязанных к подписи кода. Это инструмент удобства, а не замена Touch ID, FileVault или паролю macOS; проект не связан с Apple.
 
-After installing a signed release, you can verify the signature and notarization with:
+### Где появляется проверка лица
+
+Цель — паритет с Touch ID: везде, где macOS попросила бы отпечаток, RecognizeMe должен предложить лицо вместо набранного пароля.
+
+| Место | Чем обслуживается | Проверено |
+|---|---|---|
+| Экран блокировки и заставка | собственный цикл разблокировки агента поверх `loginwindow` | вживую, экран вернулся сам примерно за 7 с |
+| Установщик, Системные настройки, диалоги «прав администратора» | наблюдатель запросов `SecurityAgent` | вживую, пароль введён в лист |
+| Запросы доступа к Связке ключей | тот же наблюдатель `SecurityAgent` (без отдельного кода) | вживую, `security` после этого прочитала элемент |
+| `sudo` в Терминале | необязательный хук PAM, см. ниже | только офлайн-проверки; нужен `/etc/pam.d/sudo_local` — см. раздел ниже |
+
+Три места не может обслужить ни один пользовательский агент, и это свойство macOS, а не пробел приложения: экран входа FileVault до загрузки (пользовательского агента ещё нет), WebAuthn/ключи доступа и Apple Pay (ключ живёт в Secure Enclave, и система пароль не спрашивает) и окно входа сразу после выхода из системы (в сессии нет агента).
+
+## Биометрический sudo (необязательный хук PAM)
+
+`sudo` не показывает диалог, поэтому наблюдатель диалогов его не покрывает; macOS спрашивает PAM. `Tools/PAM` собирает модуль PAM, который просит работающий агент об одной проверке лица и отвечает `sudo` просто успехом или отказом:
 
 ```bash
-spctl -a -vv /Applications/RecognizeMe.app
+sudo bash Tools/PAM/install_pam_recognizeme.sh    # сборка, установка, регистрация sudo_local
+sudo bash Tools/PAM/install_pam_recognizeme.sh --uninstall
 ```
 
-## How to use it
+Установщик кладёт `pam_recognizeme.so.2` в `/usr/local/lib/pam` и добавляет строку `auth sufficient /usr/local/lib/pam/pam_recognizeme.so.2` в `/etc/pam.d/sudo_local` — файл, который Apple подключает первым из `/etc/pam.d/sudo`. Ничего в `/usr/lib` и в собственных файлах PAM Apple не меняется, а существующий `sudo_local` (если он есть) сохраняется в резервную копию перед добавлением правила.
 
-### First-time setup
+Любой путь отказа возвращает `PAM_IGNORE`, поэтому запрос пароля остаётся доступным: проверка лица — дополнение, а не замена. Агент отвечает только когда запрос пришёл от подписанного Apple `/usr/bin/sudo` (проверяются и uid 0, и подпись кода, и путь исполняемого файла), служба — `sudo`, учётная запись — та, которую защищает эта установка, включены **Окна авторизации**, сессия разблокирована и никакая другая попытка уже не идёт. Совпадение лица перепроверяется по этим условиям ещё раз, прежде чем из приложения уйдёт `allow`, а в ответе нет ни уровня, ни оценки, ни вердикта защиты от подделки.
 
-Open the setup window (automatically on first install, by opening RecognizeMe, or by clicking **Add Face** in **System Settings** > **RecognizeMe**) and work through each item:
+Некоторые Mac отказывают в записи внутрь `/etc/pam.d` даже root, потому что этот каталог прикрыт System Integrity Protection. Установщик обнаруживает это до любых изменений и останавливается с объяснением: без этого файла нет поддерживаемого способа добраться до стека PAM для `sudo`, а альтернатива — отключение защиты файловой системы в Recovery — это понижение безопасности всей системы, которого проект за вас не делает. Разблокировка по лицу продолжает работать в остальных местах.
 
-1. Enable **Start RecognizeMe automatically at login** if you want it running after reboot.
-2. Grant **Camera** and **Accessibility** permissions.
-3. Save your macOS login password to the local Keychain.
-4. Enroll your **Primary Face** by following the on-screen head-pose ring. You can optionally add one **Alternate Face** later (for example, with glasses or different lighting).
+## Известные проблемы и диагностика
 
-### On the lock screen
+### Не разблокирует сразу после холодной перезагрузки (FileVault / экран входа до загрузки)
 
-When your Mac locks, RecognizeMe checks that Camera and Accessibility permissions are granted, a face template is enrolled, and a login password is saved in Keychain. If everything is ready, a compact HUD drops down from the notch (or top edge on displays without a notch) and starts the front camera.
+macOS не запускает пользовательские фоновые агенты, пока вы ни разу не войдёте в систему. После перезагрузки или полного выхода из системы введите пароль как обычно: RecognizeMe запустится автоматически после входа и возьмёт на себя последующие блокировки экрана.
 
-By default, **Delay unlock after locking screen** is enabled so locking your Mac manually (via shortcut, Apple menu, or hot corner) while seated does not unlock it right back. RecognizeMe stays locked until either you step away (no face detected continuously for 1.5 seconds) and return, or you press any key or click the mouse to signal unlock intent. Waking from sleep or dismissing the screen saver skips this wait and unlocks immediately. You can disable this option in **System Settings** > **RecognizeMe** if you prefer immediate unlock after every lock.
+### Не вводит пароль, если вы уже начали печатать в поле
 
-When your face matches, RecognizeMe checks that the loginwindow password field is focused and empty, retrieves your login password from Keychain, types it in character by character as Unicode events, and presses Return. If a non-matching face is detected, the HUD shakes horizontally and keeps scanning until you unlock, the display sleeps, or the failure limit is reached. If no face is in view, scanning does not count as a failed attempt and stops automatically after the idle camera timeout.
+Так задумано: RecognizeMe отказывается вводить пароль, если в поле уже есть ручной ввод или фокус больше не принадлежит `loginwindow` — так приложение никогда не затирает ваш ввод и не печатает в чужое окно (при включённом параметре **Отложить разблокировку после блокировки экрана** одиночное нажатие клавиши, которым вы выразили намерение разблокировать, очищается автоматически, а если вы продолжаете печатать, ввод сразу передаётся вам). Очистите поле или допишите пароль вручную, если начали вводить его раньше, чем лицо было распознано.
 
-### Settings
+### Не заполняет системный диалог пароля
 
-All day-to-day options live in **System Settings** > **RecognizeMe**:
+**Окна авторизации** обслуживают только диалог, принадлежащий Apple `SecurityAgent`. Если HUD появился и лицо совпало, но ничего не вводится, проверьте по порядку:
 
-| Setting | Behavior |
+1. **Системные настройки** > **RecognizeMe**: убедитесь, что включены и **Использовать RecognizeMe для разблокировки Mac**, и **Окна авторизации**. Второй переключатель по умолчанию выключен и недоступен, пока выключен главный.
+2. Убедитесь, что диалог действительно системный — установщик, связка ключей или подтверждение изменения системы. Поля пароля, которые рисуют другие приложения, браузеры и магазины приложений, отклоняются по замыслу.
+3. Держите диалог на переднем плане с пустым полем: уход фокуса, закрытие диалога или любой ваш ввод отменяют попытку, и она не повторяется.
+4. Запустите диагностический зонд только на чтение, пока диалог на экране:
+
+```bash
+bash Tools/AuthorizationPromptVerification/probe_live_prompt.sh
+```
+
+Он печатает, что именно Универсальный доступ сообщает об элементе в фокусе и почему запрос принят или отклонён. Содержимое поля он не читает:
+
+| Вывод | Значение |
 |---|---|
-| **Use RecognizeMe to unlock your Mac** | Master switch for the lock-screen agent |
-| **Delay unlock after locking screen** | Enabled by default. After manually locking your Mac, waits until you step away (≥ 1.5 s with no face) and return, or press a key / click the mouse, before unlocking; waking from sleep still unlocks immediately |
-| **Primary Face / Alternate Face** | Click a face to re-enroll it, or hover and click `×` to remove it. Removing the primary face automatically promotes the alternate face to primary. |
-| **Password** | Update or remove the login password stored in Keychain |
-| **Failed attempts before lockout** | Consecutive non-matching attempts (`1`–`10`, default `5`) before RecognizeMe locks out and yields to manual password entry |
-| **Require Touch ID or password after** | Optional reauthentication window (`Off`, `15` / `30` / `45` minutes, `1` hour, or `4` hours; default `Off`). When enabled, face unlock pauses once this time has elapsed since your last manual Touch ID or password unlock (including login) — face unlocks do not reset the timer, and the lock-screen notch shows the fingerprint icon without turning on the camera until you authenticate with Touch ID or your password again |
-| **Idle camera timeout on lock screen** | Stops the camera on an unattended awake lock screen (`1`, `2`, or `5` minutes; default `2` minutes) |
-| **Gradual template evolution** | Optionally updates a separate evolved template during a short window after a verified unlock to adapt to gradual appearance or lighting changes |
+| `probe = prompt owner=securityAgent pid=…` | диалог виден RecognizeMe и принят; сбой после этой строки — проблема камеры, модели или Связки ключей |
+| `probe = none` | элемент в фокусе — не доверенное поле пароля `SecurityAgent` на переднем плане; кликните в поле и запустите зонд снова |
+| `probe = unavailable` | Универсальный доступ не выдан процессу, запустившему зонд |
+| `resolvedOwner = nil` | передний процесс — не подписанный Apple `SecurityAgent` / `loginwindow` |
 
-When gradual template evolution is enabled, your original enrolled template is never overwritten. Evolved updates are rejected if their similarity to the original template drops below the configured anti-drift floor (`0.75`–`0.95`, default `0.85`). You can click **Restore Original** at any time to wipe the evolved template and revert bit-for-bit to the original enrollment.
+Зонд — отдельный ad-hoc бинарник, поэтому macOS считает его другим приложением и может не дать ему Универсальный доступ, хотя у RecognizeMe он есть: выдайте разрешение по запросу либо читайте блок `-- owner resolution by pid`, который проверяет подписи кода и вовсе не требует Универсального доступа.
 
-### Security notes
+Чтобы вызвать настоящий диалог, ничего не меняя в системе, запустите `bash Tools/AuthorizationPromptVerification/run_trigger_live_prompt.sh` (необязательный аргумент — сколько секунд держать на экране). Он запрашивает права администратора через `AuthorizationCreate` с разрешённым взаимодействием — тот же лист, что macOS показывает при изменении системы — ничего не вводит и даёт листу исчезнуть при завершении процесса.
 
-All face recognition, anti-spoofing, template encryption, and Keychain operations run locally on your Mac. RecognizeMe never uploads biometrics, logs, crash reports, or usage telemetry. The only outbound network request is checking the EdDSA-signed Sparkle 2 update feed (`appcast.xml`) on GitHub Releases (on agent launch, every 24 hours, or when clicking **Check for Updates…** at the bottom of **System Settings** > **RecognizeMe**, with system profiling disabled). Raw face crops stay in memory during enrollment and are never written to disk; only AES-256-GCM encrypted templates are saved.
+### Не появляется на экране блокировки после обновления
 
-RecognizeMe uses standard 2D RGB camera video (strictly restricted on the lock screen to built-in Mac or Apple display camera hardware, rejecting virtual cameras) combined with a bundled CoreML neural presentation-attack detection model (`AntiSpoofLiveness`), multi-frame consistency, and frozen-frame checks; because standard Mac cameras lack depth/infrared sensors, borderless high-definition monitor replays or 3D masks can still pose a presentation risk. When signed with a provisioned App ID, RecognizeMe stores keys and your escrowed login password in the SEP-backed Data Protection Keychain (`ThisDeviceOnly`, never synced via iCloud), falling back to code-signature-scoped items in the local login Keychain on unprofiled local builds. It is a convenience tool, not a replacement for Touch ID, FileVault, or your macOS password, and is not affiliated with Apple.
+Обычно дело в устаревшей записи разрешений macOS.
 
-## Common Known Issues
+1. Заблокируйте и разблокируйте Mac один раз либо выйдите из системы и войдите снова.
+2. Посмотрите в **Системных настройках** > **RecognizeMe**, помечены ли проблемы с камерой, универсальным доступом, паролем или блокировкой.
+3. Если сработало состояние блокировки (слишком много неудачных попыток или обнаружение подделки / повтора статичного кадра), нажмите **Сбросить** рядом с **Блокировкой** в **Системных настройках** > **RecognizeMe** либо один раз разблокируйте Mac вручную.
 
-### Doesn't unlock right after a cold reboot (FileVault / pre-boot login screen)
-
-macOS does not launch user background agents until after you sign in once. After a restart or full logout, enter your password normally; RecognizeMe starts automatically after login and handles subsequent lock screens.
-
-### Doesn't inject when you've already typed into the password field
-
-By design, RecognizeMe refuses to inject your password if the password box already contains manual typing or is no longer focused by `loginwindow`, so it never clobbers manual input or types into another window (with **Delay unlock after locking screen** enabled, a single keypress used to trigger unlock is cleared automatically, while continuing to type still yields immediately). Clear the field or finish typing manually if you started entering your password before your face was recognized.
-
-### Troubleshooting
-
-If RecognizeMe isn't appearing on the lock screen or stops typing your password after an update, it is usually a stale macOS permission entry.
-
-1. Lock and unlock your Mac once, or log out and back in.
-2. Check **System Settings** > **RecognizeMe** to see whether Camera, Accessibility, Password, or Lockout is flagged.
-3. If the lockout state was triggered (too many failed attempts or anti-spoofing / static-frame replay detection), click **Reset** next to **Lockout** in **System Settings** > **RecognizeMe**, or unlock manually once.
-
-#### Resetting macOS Camera and Accessibility permissions
+#### Сброс разрешений камеры и Универсального доступа
 
 ```bash
 tccutil reset Accessibility ryo.RecognizeMe
 tccutil reset Camera ryo.RecognizeMe
 ```
 
-Or do it manually without Terminal:
+Или вручную, без Терминала:
 
-1. Quit RecognizeMe in Activity Monitor.
-2. In **System Settings** > **Privacy & Security** > **Accessibility**, first toggle RecognizeMe off, then remove it with the minus (`-`) button.
-3. Relaunch RecognizeMe and re-enable the permission when prompted.
+1. Завершите RecognizeMe в Мониторинге системы.
+2. В **Системных настройках** > **Конфиденциальность и безопасность** > **Универсальный доступ** сначала выключите RecognizeMe, затем удалите его кнопкой «минус» (`-`).
+3. Запустите RecognizeMe заново и включите разрешение по запросу.
 
-## Checking Status & Logs
+## Статус и журналы
 
-You can print a secret-free JSON status snapshot (permissions, enrolled template count, Keychain escrow presence, lockout counters) from Terminal:
+Снимок состояния в JSON без секретов (разрешения, число зарегистрированных шаблонов, наличие пароля в залоге, счётчики блокировки) можно вывести из Терминала:
 
 ```bash
 /Applications/RecognizeMe.app/Contents/MacOS/RecognizeMe --status
 ```
 
-Event, anti-spoofing, template-evolution, and Sparkle update logs are written as JSONL under `~/Library/Application Support/RecognizeMe/`:
+Журналы событий, защиты от подделки, эволюции шаблона и обновлений Sparkle пишутся в формате JSONL в `~/Library/Application Support/RecognizeMe/`:
 
 - `agent-events.jsonl`
 - `anti-spoof-audit.jsonl`
 - `template-evolution-audit.jsonl`
 - `update-audit.jsonl`
 
-None of these files record passwords, images, face embeddings, or raw match scores.
+Ни один из этих файлов не содержит паролей, изображений, эмбеддингов лиц и сырых оценок совпадения.
 
-## Preferences & Data Storage
+Чтобы проверить сам экран блокировки — единственную часть, которую нельзя прогнать, пока вы работаете за Mac, — запустите `bash Tools/LockScreenVerification/run_lock_screen_live.sh`. Скрипт один раз блокирует сессию, ждёт разблокировки (или того, что вы введёте пароль), и печатает собственные события агента за это окно (`lock_cycle_begin`, `island_wake_terminal_ready`, `dual_verdict_unlocked`, `password_injected_ok`, `unlock_loop_succeeded`), так что отказ читается как причина, а не как «ничего не произошло».
 
-RecognizeMe stores its local files in `~/Library/Application Support/RecognizeMe/`:
+## Где хранятся данные
 
-- `settings.json` – preferences written by **System Settings** > **RecognizeMe**
-- `agent-status.json` – latest non-secret runtime status reported by the agent
-- `Vault/` – AES-256-GCM encrypted original and evolved face templates (`template_<UUID>_original.enc`, `template_<UUID>_evolved.enc`)
+Свои локальные файлы RecognizeMe держит в `~/Library/Application Support/RecognizeMe/`:
 
-Encryption keys, lockout state, and your escrowed login password are stored in the local macOS Keychain under the `ryo.RecognizeMe.adjudicator.*` services (`kSecAttrSynchronizable = false`; Data Protection Keychain `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` when provisioned, with automatic local Keychain fallback on unprofiled builds).
+- `settings.json` — параметры, записанные из **Системных настроек** > **RecognizeMe**;
+- `agent-status.json` — последнее несекретное состояние, о котором сообщил агент;
+- `Vault/` — зашифрованные AES-256-GCM исходный и обновлённый шаблоны лица (`template_<UUID>_original.enc`, `template_<UUID>_evolved.enc`).
 
-## Uninstallation
+Ключи шифрования, состояние блокировки и переданный в залог пароль входа хранятся в локальной Связке ключей macOS под службами `ryo.RecognizeMe.adjudicator.*` (`kSecAttrSynchronizable = false`; при провижининге — Связка ключей Data Protection с `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`, с автоматическим откатом на локальную Связку ключей на сборках без профиля).
 
-Open **System Settings** > **RecognizeMe** and click **Uninstall…** at the bottom.
+## Форк: что здесь изменено
 
-After one administrator password prompt, RecognizeMe stops the background agent, unregisters its Login Item, quits System Settings, removes `/Library/PreferencePanes/RecognizeMe.prefPane` and `/Applications/RecognizeMe.app`, wipes `~/Library/Application Support/RecognizeMe/` and its Keychain entries, and forgets the installer package receipts.
+Репозиторий собран из [RyouDYFZ/RecognizeMe](https://github.com/RyouDYFZ/RecognizeMe) v1.2.2 и сохраняет лицензирование оригинала (см. «Лицензия» ниже). Изменения:
 
----
+- проект Xcode пересобран под Xcode 26.3 — `Tools/Backport/generate_xcode26_project.py` генерирует классический `project.pbxproj` из JSON-спеки Xcode 27, целевая версия системы остаётся macOS 15.0;
+- добавлено распознавание лица в системных диалогах авторизации (установщик, Системные настройки, права администратора, Связка ключей);
+- добавлен необязательный биометрический `sudo` через локальный хук PAM (`Tools/PAM/`);
+- сборки подписываются Personal Team мейнтейнера вместо Developer ID апстрима и **не нотаризуются**: на другом Mac их нужно разрешить в «Системных настройках» → «Конфиденциальность и безопасность» или открыть правым кликом → «Открыть».
 
-## Contributing
+Релизы, нотаризованные установщики и сообщения об ошибках — в проекте-оригинале. Обновления из канала апстрима в этом форке принесут его сборки; если вы дорабатываете форк, отключите `SUFeedURL`.
 
-### Localization
+## Участие в разработке
 
-All 40 localizations live in `RecognizeMeShared/Localizable.xcstrings` (with app display name localization in `RecognizeMe/InfoPlist.xcstrings`).
+### Локализация
 
-After adding or editing strings, run the verification script to check key coverage and format specifiers across all languages:
+Все 40 локализаций лежат в `RecognizeMeShared/Localizable.xcstrings` (локализация отображаемого имени приложения — в `RecognizeMe/InfoPlist.xcstrings`).
+
+После добавления или правки строк запустите проверочный скрипт: он сверяет покрытие ключей и спецификаторы формата во всех языках:
 
 ```bash
 python3 Tools/verify_localization.py
 ```
 
-Pull requests for translation improvements are welcome.
+Пул-реквесты с улучшением переводов приветствуются.
 
-### Building from source (for developers)
+### Сборка из исходников
 
-RecognizeMe links [Sparkle 2](https://github.com/sparkle-project/Sparkle) via Swift Package Manager (`Package.resolved` pinned to `2.10.1`); the bundled CoreML face-recognition weights (`Resources/Models/FacePrintArcFace.mlmodelc/weights/weight.bin`) and the `Models/AntiSpoofLiveness` submodule use Git LFS.
+RecognizeMe подключает [Sparkle 2](https://github.com/sparkle-project/Sparkle) через Swift Package Manager (`Package.resolved` закреплён на `2.10.1`); встроенные веса CoreML для распознавания лиц (`Resources/Models/FacePrintArcFace.mlmodelc/weights/weight.bin`) и подмодуль `Models/AntiSpoofLiveness` в апстриме распространяются через Git LFS.
 
 ```bash
 git clone --recurse-submodules https://github.com/RyouDYFZ/RecognizeMe.git
@@ -181,31 +251,44 @@ git lfs pull
 git submodule update --init --recursive
 ```
 
-`RecognizeMe.xcodeproj/project.xcproj` uses the Xcode 27 JSON project format and macOS 26/27 SDK APIs, so building locally requires Xcode 27+.
+В этом форке веса `Resources/Models` хранятся обычными файлами (LFS-фильтр для `*.bin` снят, потому что публикация идёт без клиента Git LFS), поэтому `git lfs pull` для них не нужен — достаточно склонировать репозиторий с подмодулями. Оба файла модели — содержимое Git LFS в апстриме, и `coremldata.bin` рядом с `weights/weight.bin` тоже: частично выполненный pull оставляет там указатель размером ~128 байт, после чего модель лица не загружается, а регистрация заканчивается общим «не удалось распознать лицо». `bash Tools/run_all_checks.sh` падает на таких указателях, не давая им дойти до приложения.
+
+`RecognizeMe.xcodeproj/project.pbxproj` — классический проект Xcode (`objectVersion = 56`), который собирается в **Xcode 26.3 или новее**; Xcode 27 его тоже открывает. Сборка проверена на Xcode 26.3 под macOS 15.8.1: macOS 26 для сборки не нужна, целевая версия приложения — macOS 15.0. Исходная JSON-спека Xcode 27 (`RecognizeMe.xcodeproj/project.xcproj`) хранится в репозитории как источник истины для настроек сборки, script-фаз и списка локализаций, а `Tools/Backport/generate_xcode26_project.py` перегенерирует из неё `.pbxproj` с учётом текущей раскладки файлов:
+
+```bash
+python3 Tools/Backport/generate_xcode26_project.py          # перезаписать project.pbxproj
+python3 Tools/Backport/generate_xcode26_project.py --check  # упасть, если файл устарел
+```
+
+Файл проекта генерируется, поэтому новые исходники и ресурсы добавляйте в таблицы раскладки этого скрипта (либо правьте проект в Xcode и держите спеку в синхроне), а не правьте `project.pbxproj` руками.
 
 ```bash
 xcodebuild -project RecognizeMe.xcodeproj -scheme RecognizeMe -configuration Release build
 xcodebuild -project RecognizeMe.xcodeproj -scheme RecognizeMeSettings -configuration Release build
 ```
 
-To assemble the unified `.pkg` installer locally into `build/`:
+Подпись автоматическая и использует команду сертификата, установленного на машине (`DEVELOPMENT_TEAM` в сгенерированном проекте). Форк без команды апстрима должен указать свой идентификатор команды — либо в `Tools/Backport/generate_xcode26_project.py` (`TEAM_IDENTIFIER`), либо на вкладке Signing & Capabilities в Xcode; в этом форке уже прописана команда мейнтейнера.
+
+Чтобы собрать единый установщик `.pkg` локально в `build/`:
 
 ```bash
 bash Packaging/build_pkg.sh
 ```
 
-By default `build_pkg.sh` signs with your local Apple Development identity (or `DEVELOPER_ID_APP` / `DEVELOPER_ID_INSTALLER` / `NOTARY_PROFILE` if exported). If you don't have a signing certificate configured, pass `--no-xcode-signing --allow-adhoc`. Note that an ad-hoc build gets a different code-signing identity on every rebuild, so macOS will require re-granting Camera and Accessibility permissions and re-authorizing Keychain access each time.
+По умолчанию `build_pkg.sh` подписывает вашей локальной идентичностью Apple Development (или `DEVELOPER_ID_APP` / `DEVELOPER_ID_INSTALLER` / `NOTARY_PROFILE`, если они экспортированы). Если сертификат подписи не настроен, передайте `--no-xcode-signing --allow-adhoc`. Учтите, что ad-hoc сборка получает новую идентичность подписи кода при каждой пересборке, поэтому macOS каждый раз потребует заново выдать разрешения на камеру и универсальный доступ и заново разрешить доступ к Связке ключей.
 
-## License
+## Лицензия
 
-RecognizeMe uses a **per-component licensing model** (see [LICENSES.md](LICENSES.md) for the path-by-path index):
+RecognizeMe использует **покомпонентную модель лицензирования** (построчный указатель — в [LICENSES.md](LICENSES.md)):
 
-| Component | License | Notes |
+| Компонент | Лицензия | Примечания |
 |---|---|---|
-| **RecognizeMe App, Preference Pane & Scripts** (`RecognizeMe/`, `RecognizeMeSettings/`, `RecognizeMeShared/`, `Packaging/`, `Tools/`, `Models/AntiSpoofLiveness/scripts/`) | [`GPL-3.0-only`](LICENSE) | Original source code copyright © 2026 Ryo (`RyouDYFZ`) |
-| **`AntiSpoofLiveness` Model Weights** (`Models/AntiSpoofLiveness/*.mlpackage`) | [Custom Non-Commercial Research License](Models/AntiSpoofLiveness/LICENSE) + `Apache-2.0` architecture notice | **Not GPL-3.0.** Fine-tuned on **CelebA-Spoof** from **ImageNet-1K** pretrained `tf_efficientnetv2_b0.in1k` (`timm` / Google `automl/efficientnetv2`) |
-| **`FacePrintArcFace` Model Weights** (`Resources/Models/FacePrintArcFace.mlmodelc`) | [MIT Code + WebFace4M Non-Commercial Terms](Resources/Models/LICENSE.md) | **Not GPL-3.0.** Converted from [`minchul/cvlface_adaface_ir50_webface4m`](https://huggingface.co/minchul/cvlface_adaface_ir50_webface4m) (`mk-minchul/CVLface`, Copyright © 2022 Minchul Kim) |
-| **Reference Animations, Sounds, Iconography & Verbatim System UI Terms** | All Rights Reserved by Upstream Owners (Excluded from GPL-3.0) | Rights remain with Apple Inc. / Alcove; retained solely for personal non-commercial evaluation |
-| **`Sparkle` Update Framework** (SPM: `sparkle-project/Sparkle`) | [MIT + External Permissive Notices](Resources/Licenses/Sparkle-LICENSE.txt) | Embedded macOS updater framework (GPL-3.0 compatible) |
+| **Приложение RecognizeMe, панель настроек и скрипты** (`RecognizeMe/`, `RecognizeMeSettings/`, `RecognizeMeShared/`, `Packaging/`, `Tools/`, `Models/AntiSpoofLiveness/scripts/`) | [`GPL-3.0-only`](LICENSE) | Исходный код, © 2026 Ryo (`RyouDYFZ`) |
+| **Веса модели `AntiSpoofLiveness`** (`Models/AntiSpoofLiveness/*.mlpackage`) | [Собственная лицензия для некоммерческих исследований](https://huggingface.co/RyouDYFZ/RecognizeMe-AntiSpoofLiveness) + уведомление об архитектуре `Apache-2.0` | **Не GPL-3.0.** Дообучено на **CelebA-Spoof** от предобученной на **ImageNet-1K** модели `tf_efficientnetv2_b0.in1k` (`timm` / Google `automl/efficientnetv2`) |
+| **Веса модели `FacePrintArcFace`** (`Resources/Models/FacePrintArcFace.mlmodelc`) | [Код MIT + некоммерческие условия WebFace4M](Resources/Models/LICENSE.md) | **Не GPL-3.0.** Сконвертировано из [`minchul/cvlface_adaface_ir50_webface4m`](https://huggingface.co/minchul/cvlface_adaface_ir50_webface4m) (`mk-minchul/CVLface`, © 2022 Minchul Kim) |
+| **Референсные анимации, звуки, иконография и дословные термины системного интерфейса** | Все права у владельцев апстрима (исключены из GPL-3.0) | Права остаются у Apple Inc. / Alcove; сохранены исключительно для личной некоммерческой оценки |
+| **Фреймворк обновлений `Sparkle`** (SPM: `sparkle-project/Sparkle`) | [MIT + внешние разрешительные уведомления](Resources/Licenses/Sparkle-LICENSE.txt) | Встроенный фреймворк обновления macOS (совместим с GPL-3.0) |
 
-**Overall Non-Commercial Release Notice**: Because prebuilt `.pkg` releases and full builds bundle two non-commercial research model weights alongside excluded third-party reference assets, **the bundled release as a whole is strictly non-commercial**. Only the original source code itself is `GPL-3.0-only`; anyone forking RecognizeMe for commercial use **must replace both model weight packages and all non-GPL reference assets**.
+**Общее уведомление о некоммерческом релизе**: поскольку готовые релизы `.pkg` и полные сборки включают два веса моделей для некоммерческих исследований вместе с исключёнными сторонними референсными ассетами, **поставляемый релиз целиком строго некоммерческий**. Только сам исходный код распространяется под `GPL-3.0-only`; тот, кто делает форк RecognizeMe для коммерческого использования, **обязан заменить оба пакета весов моделей и все не-GPL референсные ассеты**.
+
+</details>
