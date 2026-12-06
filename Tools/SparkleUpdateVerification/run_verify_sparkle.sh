@@ -59,6 +59,7 @@ xcrun swiftc \
     "$ROOT/RecognizeMeShared/SharedUtilities.swift" \
     "$ROOT/RecognizeMeShared/RecognizeMeSettingsStore.swift" \
     "$ROOT/RecognizeMeShared/RecognizeMeCommandIPC.swift" \
+    "$ROOT/RecognizeMeShared/PAMPeerIdentity.swift" \
     "$ROOT/RecognizeMe/LockScreen/LockScreenSessionMonitor.swift" \
     "$ROOT/RecognizeMe/Agent/SparkleUpdateController.swift" \
     "$ROOT/Tools/SparkleUpdateVerification/verify_sparkle_update.swift" \

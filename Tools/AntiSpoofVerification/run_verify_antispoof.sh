@@ -23,6 +23,7 @@ xcrun swiftc \
     -target arm64-apple-macos15.0 \
     "$ROOT/RecognizeMeShared/SharedUtilities.swift" \
     "$ROOT/RecognizeMeShared/RecognizeMeCommandIPC.swift" \
+    "$ROOT/RecognizeMeShared/PAMPeerIdentity.swift" \
     "$ROOT/RecognizeMeShared/RecognizeMeSettingsStore.swift" \
     "$ROOT/RecognizeMeShared/AntiSpoofModelManifest.swift" \
     "$ROOT/RecognizeMeShared/Localization.swift" \

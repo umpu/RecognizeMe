@@ -26,6 +26,7 @@ xcrun swiftc \
     "$ROOT/RecognizeMeShared/Localization.swift" \
     "$ROOT/RecognizeMeShared/RecognizeMeSettingsStore.swift" \
     "$ROOT/RecognizeMeShared/RecognizeMeCommandIPC.swift" \
+    "$ROOT/RecognizeMeShared/PAMPeerIdentity.swift" \
     "$ROOT/RecognizeMeShared/FaceGlyphPaths.swift" \
     "$ROOT/RecognizeMeShared/UniformCubicBSpline.swift" \
     "$ROOT/RecognizeMe/FaceGlyph/FaceGlyphView.swift" \
@@ -67,6 +68,7 @@ xcrun swiftc \
     "$ROOT/RecognizeMe/Pipeline/Matching/DualVerdictCoordinator.swift" \
     "$ROOT/RecognizeMe/Pipeline/Sessions/AuthenticationSession.swift" \
     "$ROOT/RecognizeMe/Pipeline/Sessions/EnrollmentSession.swift" \
+    "$ROOT/RecognizeMe/Agent/PasswordPromptPolicy.swift" \
     "$ROOT/RecognizeMe/Agent/LockScreenUnlockGate.swift" \
     "$ROOT/RecognizeMe/Agent/LockScreenPasswordInjector.swift" \
     "$ROOT/Tools/SharedTestSupport/InMemoryTestKeyStore.swift" \
