@@ -112,6 +112,9 @@ nonisolated struct RecognizeMeSettings: Codable, Equatable, Sendable {
     var templateEvolutionEnabled: Bool = true
     /// Safety idle timeout on unattended awake lock screen in seconds (`30...600`, default `120`).
     var idleTimeoutSeconds: TimeInterval = 120.0
+    /// Allows face recognition to fill the account password into macOS authorization dialogs
+    /// (`com.apple.SecurityAgent`) while the screen is unlocked. Off by default.
+    var promptAuthEnabled: Bool = false
     /// Optional reauthentication timeout in seconds since the last manual Touch ID / password unlock
     /// (`0` = disabled by default; presets `900`, `1800`, `2700` [45 min], `3600`, `14400`).
     /// Face unlocks never reset this timer; once elapsed, Touch ID or login password is required again.
@@ -132,6 +135,7 @@ nonisolated struct RecognizeMeSettings: Codable, Equatable, Sendable {
         templateEvolutionEnabled: Bool = true,
         idleTimeoutSeconds: TimeInterval = 120.0,
         reauthTimeoutSeconds: TimeInterval = 0.0,
+        promptAuthEnabled: Bool = false,
         lastSeenAppVersion: String? = nil,
         updatedAtISO8601: String = RecognizeMeDateFormatting.iso8601String()
     ) {
@@ -142,6 +146,7 @@ nonisolated struct RecognizeMeSettings: Codable, Equatable, Sendable {
         self.templateEvolutionEnabled = templateEvolutionEnabled
         self.idleTimeoutSeconds = idleTimeoutSeconds
         self.reauthTimeoutSeconds = reauthTimeoutSeconds
+        self.promptAuthEnabled = promptAuthEnabled
         self.lastSeenAppVersion = lastSeenAppVersion
         self.updatedAtISO8601 = updatedAtISO8601
     }
@@ -149,7 +154,7 @@ nonisolated struct RecognizeMeSettings: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, agentEnabled, delayUnlockAfterLock, maxFailedAttempts
         case templateEvolutionEnabled, idleTimeoutSeconds
-        case reauthTimeoutSeconds, lastSeenAppVersion, updatedAtISO8601
+        case reauthTimeoutSeconds, promptAuthEnabled, lastSeenAppVersion, updatedAtISO8601
     }
 
     init(from decoder: Decoder) throws {
@@ -161,6 +166,7 @@ nonisolated struct RecognizeMeSettings: Codable, Equatable, Sendable {
         templateEvolutionEnabled = try c.decodeIfPresent(Bool.self, forKey: .templateEvolutionEnabled) ?? true
         idleTimeoutSeconds = try c.decodeIfPresent(TimeInterval.self, forKey: .idleTimeoutSeconds) ?? 120.0
         reauthTimeoutSeconds = try c.decodeIfPresent(TimeInterval.self, forKey: .reauthTimeoutSeconds) ?? 0.0
+        promptAuthEnabled = try c.decodeIfPresent(Bool.self, forKey: .promptAuthEnabled) ?? false
         lastSeenAppVersion = try c.decodeIfPresent(String.self, forKey: .lastSeenAppVersion)
         updatedAtISO8601 = try c.decodeIfPresent(String.self, forKey: .updatedAtISO8601) ?? RecognizeMeDateFormatting.iso8601String()
     }
@@ -434,6 +440,9 @@ nonisolated enum RecognizeMeIPC {
         case refreshStatus = "refreshStatus"
         case checkForUpdates = "checkForUpdates"
         case prepareUninstall = "prepareUninstall"
+        /// Biometric check requested by the PAM module loaded into `sudo`. Answered with a bare
+        /// allow/deny; only root peers carrying Apple's `sudo` signature may send it.
+        case pamAuthenticate = "pam.authenticate"
     }
 
     static func postSettingsDidChange() {

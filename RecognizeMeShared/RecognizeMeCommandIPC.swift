@@ -162,6 +162,83 @@ private nonisolated enum RecognizeMeIPCPeerVerifier {
         logger.warning("Rejected unauthorized IPC peer (code signature did not match System Settings host or RecognizeMe).")
         return false
     }
+
+    /// Kernel-reported effective UID of the peer, or `nil` when it cannot be read.
+    static func peerEffectiveUID(clientFD: Int32) -> uid_t? {
+        var cred = xucred()
+        var credLen = socklen_t(MemoryLayout<xucred>.size)
+        guard getsockopt(clientFD, SOL_LOCAL, LOCAL_PEERCRED, &cred, &credLen) == 0 else { return nil }
+        return cred.cr_uid
+    }
+
+    /// Designated requirement of the only root process allowed to request a PAM check.
+    nonisolated(unsafe) private static let appleSudoRequirement: SecRequirement? = {
+        let expr = #"anchor apple and identifier "com.apple.sudo""# as CFString
+        var req: SecRequirement?
+        guard SecRequirementCreateWithString(expr, [], &req) == errSecSuccess else {
+            return nil
+        }
+        return req
+    }()
+
+    /// A PAM module runs inside `sudo`, which is setuid root, so the peer arrives as uid 0 with
+    /// Apple's `sudo` signature. Both facts plus the exact executable path must hold; a root
+    /// process that merely claims to be sudo is refused. The judgement itself lives in
+    /// `PAMPeerIdentity`, where it is covered by tests.
+    static func isAuthorizedRootPAMPeer(clientFD: Int32) -> Bool {
+        guard let effectiveUID = peerEffectiveUID(clientFD: clientFD) else {
+            logger.warning("Rejected PAM peer: LOCAL_PEERCRED unavailable.")
+            return false
+        }
+        guard effectiveUID == 0 else {
+            logger.warning("Rejected PAM peer: not root.")
+            return false
+        }
+        guard let requirement = appleSudoRequirement else {
+            logger.warning("Rejected PAM peer: sudo requirement unavailable.")
+            return false
+        }
+
+        var auditToken = audit_token_t()
+        var tokenLen = socklen_t(MemoryLayout<audit_token_t>.size)
+        guard getsockopt(clientFD, SOL_LOCAL, LOCAL_PEERTOKEN, &auditToken, &tokenLen) == 0,
+              tokenLen == socklen_t(MemoryLayout<audit_token_t>.size) else {
+            logger.warning("Rejected PAM peer: LOCAL_PEERTOKEN unavailable.")
+            return false
+        }
+
+        let tokenData = withUnsafeBytes(of: &auditToken) { Data($0) }
+        let attrs: [CFString: Any] = [kSecGuestAttributeAudit: tokenData]
+        var peerCode: SecCode?
+        guard SecCodeCopyGuestWithAttributes(nil, attrs as CFDictionary, [], &peerCode) == errSecSuccess,
+              let peerCode else {
+            logger.warning("Rejected PAM peer: SecCodeCopyGuestWithAttributes failed.")
+            return false
+        }
+        let signatureMatches = SecCodeCheckValidity(peerCode, [], requirement) == errSecSuccess
+
+        var executablePath = ""
+        if signatureMatches {
+            var peerStaticCode: SecStaticCode?
+            if SecCodeCopyStaticCode(peerCode, [], &peerStaticCode) == errSecSuccess,
+               let peerStaticCode {
+                var peerPath: CFURL?
+                if SecCodeCopyPath(peerStaticCode, [], &peerPath) == errSecSuccess,
+                   let peerPath {
+                    executablePath = (peerPath as URL).standardizedFileURL.path
+                }
+            }
+        }
+
+        let identity = PAMPeerIdentity(effectiveUID: effectiveUID,
+                                       matchesAppleSudoSignature: signatureMatches,
+                                       executablePath: executablePath)
+        guard identity.mayRequestPAMAuthentication else {
+            logger.warning("Rejected PAM peer: signature or executable path is not Apple sudo.")
+            return false
+        }
+        return true
+    }
 }
 
 // MARK: - Authenticated Command Server (Owned by `RecognizeMe.app`)
@@ -336,6 +413,11 @@ nonisolated final class RecognizeMeCommandServer: Sendable {
         replyQueue: DispatchQueue,
         handler: CommandHandler?
     ) {
+        if RecognizeMeIPCPeerVerifier.peerEffectiveUID(clientFD: clientFD) == 0 {
+            handleRootClient(clientFD: clientFD, replyQueue: replyQueue, handler: handler)
+            return
+        }
+
         guard RecognizeMeIPCPeerVerifier.isAuthorizedPeer(clientFD: clientFD) else {
             Self.writeReply("denied\n", to: clientFD)
             close(clientFD)
@@ -354,6 +436,37 @@ nonisolated final class RecognizeMeCommandServer: Sendable {
             let ok = await handler(envelope)
             replyQueue.async {
                 Self.writeReply(ok ? "ok\n" : "err\n", to: clientFD)
+                close(clientFD)
+            }
+        }
+    }
+
+    /// Root peers exist for exactly one reason: the PAM module loaded into setuid-root `sudo`.
+    /// Only the PAM command is answered, the peer must be Apple-signed `/usr/bin/sudo`, and the
+    /// reply is a bare allow/deny with no biometric detail.
+    private static func handleRootClient(
+        clientFD: Int32,
+        replyQueue: DispatchQueue,
+        handler: CommandHandler?
+    ) {
+        guard let payload = Self.readBoundedLine(from: clientFD, maxBytes: maxPayloadBytes),
+              let envelope = try? JSONDecoder().decode(RecognizeMeIPCEnvelope.self, from: payload),
+              envelope.command == RecognizeMeIPC.Command.pamAuthenticate.rawValue,
+              let handler,
+              RecognizeMeIPCPeerVerifier.isAuthorizedRootPAMPeer(clientFD: clientFD) else {
+            Self.writeReply("denied\n", to: clientFD)
+            close(clientFD)
+            return
+        }
+
+        // A face attempt can take tens of seconds; the 2 s socket timeouts set on accept would cut
+        // the reply off, so this connection gets a longer budget.
+        RecognizeMeCommandSocket.configureTimeouts(fd: clientFD, seconds: 45.0)
+
+        Task.detached(priority: .userInitiated) {
+            let allowed = await handler(envelope)
+            replyQueue.async {
+                Self.writeReply(allowed ? "allow\n" : "deny\n", to: clientFD)
                 close(clientFD)
             }
         }

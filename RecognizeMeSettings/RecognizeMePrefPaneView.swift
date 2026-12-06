@@ -234,6 +234,17 @@ private struct FaceRecognitionSectionView: View {
             }
             .disabled(!model.settings.agentEnabled)
 
+            Toggle(isOn: $model.promptAuthEnabledSetting) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.string("pane.face.promptAuthToggle"))
+                    Text(L10n.string("pane.face.promptAuthSubtitle"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .disabled(!model.settings.agentEnabled)
+
             if model.loginItemState == "requiresApproval" {
                 LabeledContent {
                     HStack(spacing: 8) {

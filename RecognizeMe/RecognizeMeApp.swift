@@ -432,7 +432,9 @@ final class RecognizeMeAppDelegate: NSObject, NSApplicationDelegate, NSWindowDel
             rawUserID: rawUserID,
             rawRole: rawRole,
             source: source,
-            deniedAction: deniedAction
+            deniedAction: deniedAction,
+            pamService: envelope.extra["service"],
+            pamUser: envelope.extra["user"]
         )
     }
 
@@ -442,7 +444,9 @@ final class RecognizeMeAppDelegate: NSObject, NSApplicationDelegate, NSWindowDel
         rawUserID: String? = nil,
         rawRole: String? = nil,
         source: CameraPermissionRequestSource = .ipc,
-        deniedAction: CameraPermissionDeniedAction = .openSetupWindow
+        deniedAction: CameraPermissionDeniedAction = .openSetupWindow,
+        pamService: String? = nil,
+        pamUser: String? = nil
     ) async -> Bool {
         guard let cmd = RecognizeMeIPC.Command(rawValue: raw), let agent else { return false }
         switch cmd {
@@ -504,6 +508,13 @@ final class RecognizeMeAppDelegate: NSObject, NSApplicationDelegate, NSWindowDel
                 self?.commandServer.stop()
                 NSApp.terminate(nil)
             }
+
+        case .pamAuthenticate:
+            // Reached only from the root `sudo` peer (see `handleRootClient`); the returned Bool
+            // becomes the bare `allow`/`deny` reply, so no extra detail leaves the agent.
+            let service = pamService ?? ""
+            let user = pamUser ?? ""
+            return await agent.authenticatePAMRequest(service: service, user: user)
         }
         return true
     }

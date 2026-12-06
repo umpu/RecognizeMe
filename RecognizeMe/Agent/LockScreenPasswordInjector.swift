@@ -23,6 +23,7 @@
 //       Accessibility is unavailable, aborts immediately with ZERO retry and ZERO stray characters.
 //
 
+import AppKit
 import ApplicationServices
 import Carbon.HIToolbox
 import CoreGraphics
@@ -42,6 +43,11 @@ nonisolated enum PasswordFocusFailureReason: String, Codable, Equatable, Sendabl
     case focusedElementDisabled
     case focusedElementOwnedBySelf
     case focusedElementNotLoginWindow
+    /// Focused field belongs to a process that is not the trusted authorization dialog host,
+    /// or authorization prompts are disabled in settings.
+    case focusedElementNotTrustedPrompt
+    /// The trusted authorization dialog host is not the frontmost application.
+    case focusedElementNotFrontmost
     case userAlreadyTyping
 }
 
@@ -208,16 +214,24 @@ nonisolated final class SystemPasswordFocusChecker: PasswordFocusChecking, Senda
 
     let requireLockedSession: Bool
     let allowSelfProcessForTesting: Bool
+    /// Enables the `com.apple.SecurityAgent` owner while the session is unlocked. Only set when
+    /// the user opted into authorization-prompt integration in System Settings.
+    let allowsAuthorizationPrompts: Bool
     let isSessionLockedProvider: @Sendable () -> Bool
     let isLockUIShowingProvider: @Sendable () -> Bool
     let interactiveModifiersProvider: @Sendable () -> CGEventFlags
     let secondsSinceHardwareKeyDownProvider: @Sendable () -> CFTimeInterval
+    /// Resolves which trusted Apple process owns the focused field (`loginwindow` / `SecurityAgent`).
+    let ownerResolver: @Sendable (pid_t) -> PasswordPromptOwner?
+    /// Process identifier of the frontmost application, required to accept an authorization prompt.
+    let frontmostPIDProvider: @Sendable () -> pid_t?
 
     private let focusCache = Mutex<FocusCache>(FocusCache())
 
     init(
         requireLockedSession: Bool = true,
         allowSelfProcessForTesting: Bool = false,
+        allowsAuthorizationPrompts: Bool = false,
         isSessionLockedProvider: @escaping @Sendable () -> Bool = { LockScreenSessionMonitor.queryCGSessionIsLocked() },
         isLockUIShowingProvider: @escaping @Sendable () -> Bool = { LockScreenSessionMonitor.queryLockUIIsShowing() },
         interactiveModifiersProvider: @escaping @Sendable () -> CGEventFlags = {
@@ -225,14 +239,23 @@ nonisolated final class SystemPasswordFocusChecker: PasswordFocusChecking, Senda
         },
         secondsSinceHardwareKeyDownProvider: @escaping @Sendable () -> CFTimeInterval = {
             CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .keyDown)
+        },
+        ownerResolver: @escaping @Sendable (pid_t) -> PasswordPromptOwner? = {
+            SystemPasswordFocusChecker.systemTrustedOwner(pid: $0)
+        },
+        frontmostPIDProvider: @escaping @Sendable () -> pid_t? = {
+            SystemPasswordFocusChecker.systemFrontmostPID()
         }
     ) {
         self.requireLockedSession = requireLockedSession
         self.allowSelfProcessForTesting = allowSelfProcessForTesting
+        self.allowsAuthorizationPrompts = allowsAuthorizationPrompts
         self.isSessionLockedProvider = isSessionLockedProvider
         self.isLockUIShowingProvider = isLockUIShowingProvider
         self.interactiveModifiersProvider = interactiveModifiersProvider
         self.secondsSinceHardwareKeyDownProvider = secondsSinceHardwareKeyDownProvider
+        self.ownerResolver = ownerResolver
+        self.frontmostPIDProvider = frontmostPIDProvider
     }
 
     func isAccessibilityTrusted() -> Bool {
@@ -287,49 +310,121 @@ nonisolated final class SystemPasswordFocusChecker: PasswordFocusChecking, Senda
             return .notFocused(.noFocusedElement, detail: "axErr=\(focusStatus.rawValue)")
         }
 
-        // Ensure we never inject the user's password into our own process or a spoofed non-loginwindow process.
         var ownerPID: pid_t = 0
         AXUIElementGetPid(focusedElement, &ownerPID)
-        if !allowSelfProcessForTesting && ownerPID == getpid() {
-            return .notFocused(.focusedElementOwnedBySelf, detail: "ownerPID=\(ownerPID)")
-        }
-        if requireLockedSession && !allowSelfProcessForTesting {
-            guard Self.isTrustedLoginWindowProcess(pid: ownerPID) else {
-                return .notFocused(.focusedElementNotLoginWindow, detail: "ownerPID=\(ownerPID)")
-            }
-        }
 
         // Verify the focused control is a password / secure text field (`AXSubrole == AXSecureTextField`).
         let role = Self.copyStringAttribute(kAXRoleAttribute as CFString, from: focusedElement)
         let subrole = Self.copyStringAttribute(kAXSubroleAttribute as CFString, from: focusedElement)
         let isSecureField = (subrole == (kAXSecureTextFieldSubrole as String))
             || (role == (kAXSecureTextFieldSubrole as String))
+
+        // NOTE: only the integer count attribute is read — NEVER `kAXValueAttribute`.
+        let characterCount = Self.copyIntAttribute(kAXNumberOfCharactersAttribute as CFString, from: focusedElement)
+        let isEnabled = Self.copyBoolAttribute(kAXEnabledAttribute as CFString, from: focusedElement) ?? true
+        let resolvedOwner = allowSelfProcessForTesting ? nil : ownerResolver(ownerPID)
+        let isFrontmostOwner = frontmostPIDProvider() == ownerPID
+
+        let result = Self.evaluateFocus(
+            isAccessibilityTrusted: true,
+            requireLockedSession: requireLockedSession,
+            sessionLocked: isSessionLockedProvider(),
+            allowsAuthorizationPrompts: allowsAuthorizationPrompts,
+            allowSelfProcess: allowSelfProcessForTesting,
+            selfPID: getpid(),
+            ownerPID: ownerPID,
+            owner: resolvedOwner,
+            isFrontmostOwner: isFrontmostOwner,
+            isSecureField: isSecureField,
+            isEnabled: isEnabled,
+            characterCount: characterCount,
+            requireEmptyField: requireEmptyField,
+            maxAllowedExistingCharacters: maxAllowedExistingCharacters
+        )
+
+        if case .focusedSecureField = result {
+            focusCache.withLock { cache in
+                cache.element = focusedElement
+                cache.ownerPID = ownerPID
+            }
+        }
+        return result
+    }
+
+    /// Pure, testable focus verdict. All macOS facts (AX trust, session state, owner resolution,
+    /// frontmost application, field role/state) are gathered by the caller, so the security matrix
+    /// itself carries no IPC and can be exhaustively exercised off-device.
+    static func evaluateFocus(
+        isAccessibilityTrusted: Bool,
+        requireLockedSession: Bool,
+        sessionLocked: Bool,
+        allowsAuthorizationPrompts: Bool,
+        allowSelfProcess: Bool,
+        selfPID: pid_t,
+        ownerPID: pid_t,
+        owner: PasswordPromptOwner?,
+        isFrontmostOwner: Bool,
+        isSecureField: Bool,
+        isEnabled: Bool,
+        characterCount: Int?,
+        requireEmptyField: Bool,
+        maxAllowedExistingCharacters: Int
+    ) -> PasswordFocusCheckResult {
+        guard isAccessibilityTrusted else {
+            return .notFocused(.accessibilityNotTrusted, detail: "AXIsProcessTrusted=false")
+        }
+
+        if requireLockedSession && !sessionLocked {
+            return .notFocused(.sessionNotLocked, detail: "CGSSessionScreenIsLocked=false")
+        }
+
+        guard ownerPID > 0 else {
+            return .notFocused(.noFocusedElement, detail: "ownerPID=0")
+        }
+
+        if !allowSelfProcess && ownerPID == selfPID {
+            return .notFocused(.focusedElementOwnedBySelf, detail: "ownerPID=\(ownerPID)")
+        }
+
+        // Trusted-owner enforcement: never type the password into our own process or a process whose
+        // Apple code signature does not match the trusted owner for the current session state.
+        if !allowSelfProcess {
+            let decision = PasswordPromptPolicy(promptAuthEnabled: allowsAuthorizationPrompts)
+                .decide(owner: owner, sessionLocked: sessionLocked)
+            switch decision {
+            case .allow(.lockScreen):
+                break
+            case .allow(.authorizationPrompt):
+                // An authorization dialog may only receive the password while it is frontmost,
+                // so a background/hidden window can never harvest it.
+                guard isFrontmostOwner else {
+                    return .notFocused(.focusedElementNotFrontmost, detail: "ownerPID=\(ownerPID)")
+                }
+            case .deny(.screenLocked):
+                return .notFocused(.focusedElementNotLoginWindow, detail: "ownerPID=\(ownerPID)")
+            case .deny:
+                return .notFocused(.focusedElementNotTrustedPrompt, detail: "ownerPID=\(ownerPID)")
+            }
+        }
+
         guard isSecureField else {
             return .notFocused(
                 .focusedElementNotSecureTextField,
-                detail: "ownerPID=\(ownerPID) role=\(role ?? "nil") subrole=\(subrole ?? "nil")"
+                detail: "ownerPID=\(ownerPID)"
             )
         }
 
-        // Verify the field is not disabled.
-        if let enabled = Self.copyBoolAttribute(kAXEnabledAttribute as CFString, from: focusedElement), !enabled {
+        if !isEnabled {
             return .notFocused(.focusedElementDisabled, detail: "ownerPID=\(ownerPID)")
         }
 
         // Before starting injection, if the user has already started typing manually into the
         // password box, yield immediately so manual input is never corrupted!
-        // NOTE: Only reads the integer count attribute — NEVER reads `kAXValueAttribute`.
         let allowedChars = max(0, maxAllowedExistingCharacters)
-        if requireEmptyField,
-           let charCount = Self.copyIntAttribute(kAXNumberOfCharactersAttribute as CFString, from: focusedElement),
-           charCount > allowedChars {
+        if requireEmptyField, let charCount = characterCount, charCount > allowedChars {
             return .notFocused(.userAlreadyTyping, detail: "ownerPID=\(ownerPID) nonEmptyField=true")
         }
 
-        focusCache.withLock { cache in
-            cache.element = focusedElement
-            cache.ownerPID = ownerPID
-        }
         return .focusedSecureField(ownerPID: ownerPID)
     }
 
@@ -372,14 +467,15 @@ nonisolated final class SystemPasswordFocusChecker: PasswordFocusChecking, Senda
         }
     }
 
-    private struct VerifiedLoginWindowIdentity: Equatable, Sendable {
+    private struct VerifiedProcessIdentity: Equatable, Sendable {
         let pid: pid_t
         let startSec: Int
         let startUsec: Int32
     }
 
     private static let axMessagingTimeoutSeconds: Float = 0.35
-    private static let cachedTrustedLoginWindow = Mutex<VerifiedLoginWindowIdentity?>(nil)
+    /// Last process identity verified against each trusted owner's Apple requirement, keyed by owner.
+    private static let cachedTrustedOwners = Mutex<[String: VerifiedProcessIdentity]>([:])
 
     nonisolated(unsafe) private static let systemWideElement: AXUIElement = {
         let element = AXUIElementCreateSystemWide()
@@ -387,13 +483,16 @@ nonisolated final class SystemPasswordFocusChecker: PasswordFocusChecking, Senda
         return element
     }()
 
-    nonisolated(unsafe) private static let loginWindowRequirement: SecRequirement? = {
-        let expr = #"anchor apple and identifier "com.apple.loginwindow""# as CFString
-        var req: SecRequirement?
-        guard SecRequirementCreateWithString(expr, [], &req) == errSecSuccess else {
-            return nil
+    nonisolated(unsafe) private static let ownerRequirements: [PasswordPromptOwner: SecRequirement] = {
+        var requirements: [PasswordPromptOwner: SecRequirement] = [:]
+        for owner in PasswordPromptOwner.allCases {
+            var requirement: SecRequirement?
+            if SecRequirementCreateWithString(owner.secRequirementExpression as CFString, [], &requirement) == errSecSuccess,
+               let requirement {
+                requirements[owner] = requirement
+            }
         }
-        return req
+        return requirements
     }()
 
     private static func processStartTime(pid: pid_t) -> (sec: Int, usec: Int32)? {
@@ -406,25 +505,65 @@ nonisolated final class SystemPasswordFocusChecker: PasswordFocusChecking, Senda
         return (tv.tv_sec, tv.tv_usec)
     }
 
-    private static func isTrustedLoginWindowProcess(pid: pid_t) -> Bool {
-        guard pid > 0, let req = loginWindowRequirement else { return false }
+    /// Resolves which trusted Apple process owns `pid` by evaluating its code signature against
+    /// the `loginwindow` and `SecurityAgent` requirements. Returns `nil` for anything else —
+    /// including a third-party process that spoofed a bundle identifier, because `anchor apple`
+    /// cannot be satisfied without an Apple signature.
+    static func systemTrustedOwner(pid: pid_t) -> PasswordPromptOwner? {
+        guard pid > 0 else { return nil }
         let identity = processStartTime(pid: pid).map {
-            VerifiedLoginWindowIdentity(pid: pid, startSec: $0.sec, startUsec: $0.usec)
+            VerifiedProcessIdentity(pid: pid, startSec: $0.sec, startUsec: $0.usec)
         }
-        if let identity, cachedTrustedLoginWindow.withLock({ $0 == identity }) {
-            return true
+
+        for owner in PasswordPromptOwner.allCases {
+            if let identity, cachedTrustedOwners.withLock({ $0[owner.rawValue] == identity }) {
+                return owner
+            }
+            guard let requirement = ownerRequirements[owner] else { continue }
+            let attributes: [CFString: Any] = [kSecGuestAttributePid: NSNumber(value: pid)]
+            var code: SecCode?
+            guard SecCodeCopyGuestWithAttributes(nil, attributes as CFDictionary, [], &code) == errSecSuccess,
+                  let code,
+                  SecCodeCheckValidity(code, [], requirement) == errSecSuccess else {
+                continue
+            }
+            if let identity {
+                cachedTrustedOwners.withLock { $0[owner.rawValue] = identity }
+            }
+            return owner
         }
-        let attrs: [CFString: Any] = [kSecGuestAttributePid: NSNumber(value: pid)]
-        var code: SecCode?
-        guard SecCodeCopyGuestWithAttributes(nil, attrs as CFDictionary, [], &code) == errSecSuccess,
-              let code,
-              SecCodeCheckValidity(code, [], req) == errSecSuccess else {
-            return false
-        }
-        if let identity {
-            cachedTrustedLoginWindow.withLock { $0 = identity }
-        }
-        return true
+        return nil
+    }
+
+    /// Process identifier of the frontmost application (system-wide), used to require that the
+    /// authorization dialog which will receive the password is actually the visible front window.
+    static func systemFrontmostPID() -> pid_t? {
+        NSWorkspace.shared.frontmostApplication?.processIdentifier
+    }
+
+    static func isAccessibilityTrustedNow() -> Bool {
+        AXIsProcessTrusted()
+    }
+
+    /// Read-only probe used by `PasswordPromptMonitor`: reports a *focused secure text field* owned by
+    /// the frontmost authorization dialog host. Field contents are never read.
+    static func focusedAuthorizationPromptCandidate() -> (owner: PasswordPromptOwner, ownerPID: pid_t)? {
+        let (focusedElement, _) = copyCurrentFocusedElement()
+        guard let focusedElement else { return nil }
+
+        var ownerPID: pid_t = 0
+        AXUIElementGetPid(focusedElement, &ownerPID)
+        guard ownerPID > 0, ownerPID != getpid() else { return nil }
+        guard let owner = systemTrustedOwner(pid: ownerPID), owner == .securityAgent else { return nil }
+        guard systemFrontmostPID() == ownerPID else { return nil }
+
+        let role = copyStringAttribute(kAXRoleAttribute as CFString, from: focusedElement)
+        let subrole = copyStringAttribute(kAXSubroleAttribute as CFString, from: focusedElement)
+        let isSecureField = (subrole == (kAXSecureTextFieldSubrole as String))
+            || (role == (kAXSecureTextFieldSubrole as String))
+        guard isSecureField else { return nil }
+
+        return (owner, ownerPID)
     }
 
     private static func copyCurrentFocusedElement() -> (AXUIElement?, AXError) {
@@ -652,7 +791,9 @@ nonisolated struct SystemCGEventKeystrokePoster: KeystrokeEventPosting {
 
 nonisolated final class LockScreenPasswordInjector: Sendable {
     private let escrowVault: EscrowSecretVault
-    private let focusChecker: any PasswordFocusChecking
+    /// Per-target focus verifier: the lock screen requires a locked session and `loginwindow`,
+    /// the authorization prompt requires an unlocked session and a frontmost `SecurityAgent`.
+    private let focusCheckerFactory: @Sendable (PasswordInjectionTarget) -> any PasswordFocusChecking
     private let eventPoster: any KeystrokeEventPosting
     private let interCharacterDelayNanoseconds: UInt64
     private let preReturnDelayNanoseconds: UInt64
@@ -676,7 +817,8 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
 
     init(
         escrowVault: EscrowSecretVault = EscrowSecretVault(),
-        focusChecker: any PasswordFocusChecking = SystemPasswordFocusChecker(),
+        focusChecker: (any PasswordFocusChecking)? = nil,
+        focusCheckerFactory: (@Sendable (PasswordInjectionTarget) -> any PasswordFocusChecking)? = nil,
         eventPoster: any KeystrokeEventPosting = SystemCGEventKeystrokePoster(),
         interCharacterDelayMilliseconds: Double = 12.0,
         preReturnDelayMilliseconds: Double = 60.0,
@@ -690,7 +832,18 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         maxReceiptAgeSeconds: TimeInterval = 5.0
     ) {
         self.escrowVault = escrowVault
-        self.focusChecker = focusChecker
+        if let focusCheckerFactory {
+            self.focusCheckerFactory = focusCheckerFactory
+        } else if let focusChecker {
+            self.focusCheckerFactory = { (_: PasswordInjectionTarget) in focusChecker }
+        } else {
+            self.focusCheckerFactory = { target in
+                SystemPasswordFocusChecker(
+                    requireLockedSession: target.requiresLockedSession,
+                    allowsAuthorizationPrompts: target == .authorizationPrompt
+                )
+            }
+        }
         self.eventPoster = eventPoster
         self.interCharacterDelayNanoseconds = UInt64(max(0.0, interCharacterDelayMilliseconds) * 1_000_000.0)
         self.preReturnDelayNanoseconds = UInt64(max(0.0, preReturnDelayMilliseconds) * 1_000_000.0)
@@ -707,20 +860,23 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
     /// Pre-checks Accessibility permission & password field focus without touching Keychain.
     /// When `allowPendingLockUI` is `true` and an idle ScreenSaver is active (`isLockUIShowing == false`),
     /// confirms AX trust and locked session while deferring focused-element verification until after wake.
+    /// `target` selects the verification regime: lock screen (unchanged) or authorization prompt.
     func preflightFocusCheck(
+        target: PasswordInjectionTarget = .lockScreen,
         allowPendingLockUI: Bool = false,
         maxAllowedExistingCharacters: Int = 0
     ) -> PasswordFocusCheckResult {
-        if allowPendingLockUI && !focusChecker.isLockUIShowing() {
-            guard focusChecker.isAccessibilityTrusted() else {
+        let checker = focusCheckerFactory(target)
+        if target == .lockScreen && allowPendingLockUI && !checker.isLockUIShowing() {
+            guard checker.isAccessibilityTrusted() else {
                 return .notFocused(.accessibilityNotTrusted, detail: "AXIsProcessTrusted=false")
             }
-            guard focusChecker.isSessionLocked() else {
+            guard checker.isSessionLocked() else {
                 return .notFocused(.sessionNotLocked, detail: "CGSSessionScreenIsLocked=false")
             }
             return .focusedSecureField(ownerPID: 0)
         }
-        return focusChecker.verifyPasswordFieldFocus(
+        return checker.verifyPasswordFieldFocus(
             requireEmptyField: true,
             maxAllowedExistingCharacters: maxAllowedExistingCharacters
         )
@@ -742,9 +898,11 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
     func redeemAndInject(
         receipt: UnlockAuthorizationReceipt,
         adjudicator: any UnlockAdjudicating,
+        target: PasswordInjectionTarget = .lockScreen,
         lockUIShownAt: CFTimeInterval? = nil,
         intentTriggerKeyDownAt: CFTimeInterval? = nil,
-        isWakePassthrough: Bool = false
+        isWakePassthrough: Bool = false,
+        typingGuardReferenceMediaTime: CFTimeInterval? = nil
     ) async -> PasswordInjectionOutcome {
         // 1. Validate receipt freshness & key tag before any Keychain or UI work.
         let now = Date()
@@ -769,9 +927,11 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
                 let outcome = self.executeInjectionOnDedicatedQueue(
                     receipt: receipt,
                     validationNow: now,
+                    target: target,
                     lockUIShownAt: lockUIShownAt,
                     intentTriggerKeyDownAt: intentTriggerKeyDownAt,
-                    isWakePassthrough: isWakePassthrough
+                    isWakePassthrough: isWakePassthrough,
+                    typingGuardReferenceMediaTime: typingGuardReferenceMediaTime
                 )
                 continuation.resume(returning: outcome)
             }
@@ -781,11 +941,14 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
     private func executeInjectionOnDedicatedQueue(
         receipt: UnlockAuthorizationReceipt,
         validationNow now: Date,
+        target: PasswordInjectionTarget,
         lockUIShownAt: CFTimeInterval?,
         intentTriggerKeyDownAt: CFTimeInterval?,
-        isWakePassthrough: Bool
+        isWakePassthrough: Bool,
+        typingGuardReferenceMediaTime: CFTimeInterval?
     ) -> PasswordInjectionOutcome {
-        defer { focusChecker.clearCachedFocus() }
+        let checker = focusCheckerFactory(target)
+        defer { checker.clearCachedFocus() }
 
         // 3. Single-use receipt check (read-only pre-check before waking UI; atomic reserve before Keychain load).
         let alreadyConsumed = consumedReceiptTimestamps.withLock { $0[receipt.receiptID] != nil }
@@ -794,10 +957,10 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         }
 
         // 4a. Confirm Accessibility trust & active lock session before preparing Lock UI.
-        guard focusChecker.isAccessibilityTrusted() else {
+        guard checker.isAccessibilityTrusted() else {
             return .aborted(.accessibilityNotTrusted)
         }
-        guard focusChecker.isSessionLocked() else {
+        guard checker.isSessionLocked() else {
             return .aborted(.sessionNotLocked)
         }
 
@@ -811,7 +974,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         var wokeScreenSaver = false
         var effectiveLockUIShownAt = lockUIShownAt
 
-        if !focusChecker.isLockUIShowing() {
+        if target == .lockScreen && !checker.isLockUIShowing() {
             wokeScreenSaver = true
             guard eventPoster.postScreenSaverWakeShift() else {
                 return .aborted(.eventCreationFailed)
@@ -821,11 +984,11 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
             let cursorFallbackAt = CACurrentMediaTime() + (Self.wakeCursorFallbackMilliseconds / 1_000.0)
             var didNudgeCursor = false
 
-            while !focusChecker.isLockUIShowing() {
-                guard focusChecker.isAccessibilityTrusted() else {
+            while !checker.isLockUIShowing() {
+                guard checker.isAccessibilityTrusted() else {
                     return .aborted(.accessibilityNotTrusted)
                 }
-                guard focusChecker.isSessionLocked() else {
+                guard checker.isSessionLocked() else {
                     return .aborted(.sessionNotLocked)
                 }
                 let currentTime = CACurrentMediaTime()
@@ -843,7 +1006,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
             if postWakeSettleNanoseconds > 0 {
                 Self.sleepNanoseconds(postWakeSettleNanoseconds)
             }
-        } else if let shownAt = lockUIShownAt, initialLockUISettleMilliseconds > 0 {
+        } else if target == .lockScreen, let shownAt = lockUIShownAt, initialLockUISettleMilliseconds > 0 {
             let elapsedMs = (CACurrentMediaTime() - shownAt) * 1_000.0
             let remainingMs = initialLockUISettleMilliseconds - elapsedMs
             if remainingMs > 0 {
@@ -854,13 +1017,13 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
 
         // Wait for any held interactive physical modifier keys (`Cmd`/`Ctrl`/`Opt`/`Shift`, e.g. from Ctrl+Cmd+Q)
         // so `.cghidEventTap` never merges them into our Unicode keystrokes and triggers `Cmd+A` / `Ctrl+A`.
-        if !focusChecker.activeInteractiveModifierFlags().isEmpty {
+        if !checker.activeInteractiveModifierFlags().isEmpty {
             let modDeadline = CACurrentMediaTime() + (modifierReleaseTimeoutMilliseconds / 1_000.0)
-            while !focusChecker.activeInteractiveModifierFlags().isEmpty {
-                guard focusChecker.isAccessibilityTrusted() else {
+            while !checker.activeInteractiveModifierFlags().isEmpty {
+                guard checker.isAccessibilityTrusted() else {
                     return .aborted(.accessibilityNotTrusted)
                 }
-                guard focusChecker.isSessionLocked() else {
+                guard checker.isSessionLocked() else {
                     return .aborted(.sessionNotLocked)
                 }
                 if CACurrentMediaTime() >= modDeadline {
@@ -874,7 +1037,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         // 4c. Confirm Accessibility trust, focused empty password box, and zero manual typing BEFORE touching Keychain!
         let maxAllowedExistingCharacters = (intentTriggerKeyDownAt != nil || isWakePassthrough) ? 1 : 0
         let verifiedOwnerPID: pid_t
-        switch focusChecker.verifyPasswordFieldFocus(
+        switch checker.verifyPasswordFieldFocus(
             requireEmptyField: true,
             maxAllowedExistingCharacters: maxAllowedExistingCharacters
         ) {
@@ -897,18 +1060,18 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         //   clearing it with a single `kVK_Delete` below while still aborting immediately on active typing.
         var hadIsolatedWakeKeyTap = false
         if let triggerKeyAt = intentTriggerKeyDownAt {
-            if focusChecker.hasHardwareKeyDownAfter(
+            if checker.hasHardwareKeyDownAfter(
                 triggerKeyAt,
                 toleranceSeconds: LockScreenUnlockGateDefaults.postIntentSecondKeyDownToleranceSeconds
             ) {
                 return .aborted(.userAlreadyTyping)
             }
         } else if let shownAt = effectiveLockUIShownAt,
-                  focusChecker.hasRecentHardwareKeyDown(since: shownAt) {
+                  checker.hasRecentHardwareKeyDown(since: shownAt) {
             if isWakePassthrough {
                 let checkNow = CACurrentMediaTime()
-                let keyAfterWakeWindow = focusChecker.hasHardwareKeyDownAfter(shownAt, toleranceSeconds: 0.85)
-                let activelyTypingNow = focusChecker.hasHardwareKeyDownAfter(checkNow - 0.15, toleranceSeconds: 0.0)
+                let keyAfterWakeWindow = checker.hasHardwareKeyDownAfter(shownAt, toleranceSeconds: 0.85)
+                let activelyTypingNow = checker.hasHardwareKeyDownAfter(checkNow - 0.15, toleranceSeconds: 0.0)
                 if keyAfterWakeWindow || activelyTypingNow {
                     return .aborted(.userAlreadyTyping)
                 }
@@ -916,6 +1079,14 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
             } else {
                 return .aborted(.userAlreadyTyping)
             }
+        }
+
+        // Authorization prompts: if the user physically typed after the dialog appeared, yield so the
+        // injected password never mixes with manual input.
+        if target == .authorizationPrompt,
+           let reference = typingGuardReferenceMediaTime,
+           checker.hasHardwareKeyDownAfter(reference, toleranceSeconds: 0) {
+            return .aborted(.userAlreadyTyping)
         }
 
         // Atomically reserve single-use receipt right before reading the escrowed secret from Keychain.
@@ -936,7 +1107,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
             return .aborted(.receiptAlreadyConsumed)
         }
 
-        let charCountBefore = focusChecker.focusedFieldCharacterCount()
+        let charCountBefore = checker.focusedFieldCharacterCount()
 
         // 5. Retrieve secret exclusively from Keychain EscrowSecretVault and scrub on every exit path.
         let kcStart = CACurrentMediaTime()
@@ -971,8 +1142,8 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         // Isolating that transition on a benign `"a"` + `kVK_Delete` (with an AX main-thread barrier in between)
         // guarantees password character #1 and #2 are never dropped, overwritten, or reordered.
         var revealedField = false
-        if revealPasswordFieldBeforeTyping {
-            if let abortReason = checkLiveInjectionSafety() {
+        if target == .lockScreen && revealPasswordFieldBeforeTyping {
+            if let abortReason = checkLiveInjectionSafety(checker: checker) {
                 return .aborted(abortReason)
             }
             guard eventPoster.postUnicodeCharacter([0x0061]) else {
@@ -985,7 +1156,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
             }
 
             // Synchronous AX check also barriers against `loginwindow`'s main thread completing `keyPressed:`.
-            if let abortReason = checkLiveInjectionSafety() {
+            if let abortReason = checkLiveInjectionSafety(checker: checker) {
                 return .aborted(abortReason)
             }
             guard eventPoster.postDeleteKey() else {
@@ -1002,7 +1173,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         // Clear at most that 1 character with a single `kVK_Delete` (silent no-op if already empty).
         var clearedIntentCharacter = false
         if (intentTriggerKeyDownAt != nil || hadIsolatedWakeKeyTap) && (charCountBefore == nil || (charCountBefore ?? 0) > 0) {
-            if let abortReason = checkLiveInjectionSafety() {
+            if let abortReason = checkLiveInjectionSafety(checker: checker) {
                 return .aborted(abortReason)
             }
             guard eventPoster.postDeleteKey() else {
@@ -1017,7 +1188,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
 
         // 6. Inject strictly character-by-character, re-verifying focus continuity & clean modifiers before every character!
         for slice in characterSlices {
-            if let abortReason = checkLiveInjectionSafety() {
+            if let abortReason = checkLiveInjectionSafety(checker: checker) {
                 return .aborted(abortReason)
             }
 
@@ -1035,7 +1206,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         }
 
         // Secret-free delivery telemetry: ONLY booleans (`charsIncreased`, `exactDelta`), NEVER values or counts.
-        let charCountAfter = focusChecker.focusedFieldCharacterCount()
+        let charCountAfter = checker.focusedFieldCharacterCount()
         let acceptedAny: Bool?
         let matchedDelta: Bool?
         let effectiveCharCountBefore: Int?
@@ -1053,7 +1224,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         }
 
         // 7. Final focus & modifier verification before pressing Return.
-        if let abortReason = checkLiveInjectionSafety() {
+        if let abortReason = checkLiveInjectionSafety(checker: checker) {
             return .aborted(abortReason)
         }
 
@@ -1088,8 +1259,8 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
         }
     }
 
-    private func checkLiveInjectionSafety() -> PasswordInjectionAbortReason? {
-        switch focusChecker.verifyFocusContinuity() {
+    private func checkLiveInjectionSafety(checker: any PasswordFocusChecking) -> PasswordInjectionAbortReason? {
+        switch checker.verifyFocusContinuity() {
         case .focusedSecureField:
             break
         case .notFocused(.accessibilityNotTrusted, _):
@@ -1100,7 +1271,7 @@ nonisolated final class LockScreenPasswordInjector: Sendable {
             return .focusLostDuringInjection
         }
 
-        if !focusChecker.activeInteractiveModifierFlags().isEmpty {
+        if !checker.activeInteractiveModifierFlags().isEmpty {
             return .modifiersHeld
         }
         return nil

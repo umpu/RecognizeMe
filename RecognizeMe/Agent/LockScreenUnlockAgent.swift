@@ -158,7 +158,68 @@ final class LockScreenUnlockAgent {
     @ObservationIgnored private let facePresenceDetector: any LockScreenFacePresenceDetecting
     @ObservationIgnored private let hidInputReader: any LockScreenHIDInputReading
 
+    /// Watches for macOS password dialogs on the unlocked desktop. Built lazily: it wires itself to
+    /// the subsystems above and stays inert until the agent starts and the user opts in.
+    @ObservationIgnored private lazy var authorizationPromptCoordinator: AuthorizationPromptCoordinator = {
+        let authenticator = CameraAuthorizationPromptAuthenticator(
+            runtime: pipelineRuntime,
+            cameraFeed: cameraFeed
+        )
+        return AuthorizationPromptCoordinator(
+            authenticator: authenticator,
+            injector: PasswordPromptInjectorAdapter(
+                injector: passwordInjector,
+                adjudicator: pipelineRuntime.adjudicator
+            ),
+            hud: AuthorizationPromptHUDController(),
+            isEnabled: { [weak self] in
+                guard let self else { return false }
+                return self.currentSettings.agentEnabled && self.currentSettings.promptAuthEnabled
+            },
+            recordEvent: { [weak self] event, detail in
+                self?.recordEvent(event: event, detail: detail)
+            }
+        )
+    }()
+
     // MARK: - Lock-Session Runtime Bookkeeping
+
+    /// Answers biometric requests that arrive from the `sudo` PAM module. Built lazily and inert
+    /// until the agent starts with authorization prompts enabled.
+    @ObservationIgnored private lazy var pamAuthorizationService: PAMAuthorizationService = {
+        PAMAuthorizationService(
+            authenticator: CameraAuthorizationPromptAuthenticator(
+                runtime: pipelineRuntime,
+                cameraFeed: cameraFeed
+            ),
+            hud: AuthorizationPromptHUDController(),
+            policyProvider: { [weak self] in
+                guard let self else {
+                    return PAMAuthenticatePolicy(promptAuthEnabled: false,
+                                                 sessionLocked: true,
+                                                 ownerUserName: "")
+                }
+                return PAMAuthenticatePolicy(
+                    promptAuthEnabled: self.currentSettings.agentEnabled && self.currentSettings.promptAuthEnabled,
+                    sessionLocked: self.isScreenLocked,
+                    ownerUserName: self.pamOwnerUserName
+                )
+            },
+            recordEvent: { [weak self] event, detail in
+                self?.recordEvent(event: event, detail: detail)
+            }
+        )
+    }()
+
+    /// Account the PAM module may authenticate: the one this app runs as.
+    @ObservationIgnored private let pamOwnerUserName = NSUserName()
+
+    /// Runs one biometric check on behalf of the PAM module. `true` only if the enrolled user's
+    /// live face was verified; the caller answers `sudo` with plain success or failure.
+    func authenticatePAMRequest(service: String, user: String) async -> Bool {
+        await pamAuthorizationService.authenticate(service: service, user: user)
+    }
+
 
     @ObservationIgnored private var lockCycleID = UUID()
     @ObservationIgnored private var lockSessionStartMediaTime: CFTimeInterval?
@@ -269,6 +330,9 @@ final class LockScreenUnlockAgent {
         previousLockPresented = false
         sessionMonitor.start()
 
+        // 4. Watch for password dialogs on the unlocked desktop (inert until the user opts in).
+        authorizationPromptCoordinator.start()
+
         Task { @MainActor [weak self] in
             guard let self else { return }
             await self.pipelineRuntime.adjudicator.setAuditEventSink { [weak self] event, detail in
@@ -329,6 +393,7 @@ final class LockScreenUnlockAgent {
         isDisplayAsleep = false
         displayPausedForSleep = false
         lastSleepWakeMediaTime = nil
+        authorizationPromptCoordinator.stop()
         cancelActiveLockCycle(dismissIsland: false)
         let adjudicator = pipelineRuntime.adjudicator
         Task {
@@ -637,6 +702,12 @@ final class LockScreenUnlockAgent {
         let wasScreenLocked = isScreenLocked
         let shouldPresent = snapshot.shouldPresentLockIsland
         isScreenLocked = shouldPresent
+
+        if shouldPresent {
+            // The lock screen owns the password field now: a desktop prompt HUD must go away before
+            // `loginwindow` starts its own unlock cycle.
+            authorizationPromptCoordinator.handleSessionLocked()
+        }
 
         if wasScreenLocked && !shouldPresent && !snapshot.isSessionLocked {
             onScreenUnlocked?()

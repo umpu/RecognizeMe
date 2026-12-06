@@ -151,18 +151,13 @@ nonisolated enum AntiSpoofCropExtractor {
             }
         }
         if simdError != kvImageNoError {
-            rgbx.withUnsafeBufferPointer { src in
-                gray.withUnsafeMutableBufferPointer { dst in
-                    guard let s = src.baseAddress, let d = dst.baseAddress else { return }
-                    var srcIdx = 0
-                    for i in 0..<pixelCount {
-                        let r = Int(s[srcIdx])
-                        let g = Int(s[srcIdx + 1])
-                        let b = Int(s[srcIdx + 2])
-                        d[i] = UInt8((9798 * r + 19235 * g + 3735 * b + 16384) >> 15)
-                        srcIdx += 4
-                    }
-                }
+            var srcIdx = 0
+            for i in 0..<pixelCount {
+                let r = Int(rgbx[srcIdx])
+                let g = Int(rgbx[srcIdx + 1])
+                let b = Int(rgbx[srcIdx + 2])
+                gray[i] = UInt8((9798 * r + 19235 * g + 3735 * b + 16384) >> 15)
+                srcIdx += 4
             }
         }
 

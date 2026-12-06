@@ -297,7 +297,7 @@ nonisolated final class LockScreenCameraFeed: NSObject, @unchecked Sendable {
     }
 }
 
-extension LockScreenCameraFeed: AVCaptureVideoDataOutputSampleBufferDelegate {
+nonisolated extension LockScreenCameraFeed: AVCaptureVideoDataOutputSampleBufferDelegate {
     nonisolated func captureOutput(
         _ output: AVCaptureOutput,
         didOutput sampleBuffer: CMSampleBuffer,

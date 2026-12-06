@@ -81,6 +81,11 @@ final class PrefPaneViewModel {
         set { setDelayUnlockAfterLock(newValue) }
     }
 
+    var promptAuthEnabledSetting: Bool {
+        get { settings.promptAuthEnabled }
+        set { setPromptAuthEnabled(newValue) }
+    }
+
     var loginItemEnabledSetting: Bool {
         get { isLoginItemEnabled }
         set { setLoginItemEnabled(newValue) }
@@ -506,6 +511,12 @@ final class PrefPaneViewModel {
     func setDelayUnlockAfterLock(_ enabled: Bool) {
         guard settings.delayUnlockAfterLock != enabled else { return }
         settings.delayUnlockAfterLock = enabled
+        persistSettings(settings)
+    }
+
+    func setPromptAuthEnabled(_ enabled: Bool) {
+        guard settings.promptAuthEnabled != enabled else { return }
+        settings.promptAuthEnabled = enabled
         persistSettings(settings)
     }
 
