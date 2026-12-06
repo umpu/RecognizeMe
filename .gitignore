@@ -36,3 +36,8 @@ __pycache__/
 # Local logs & environment overrides
 *.log
 .env
+
+# Working notes of the local agent session — not part of the published fork
+.superpowers/
+.opencode/
+opencode.jsonc
