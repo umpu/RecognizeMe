@@ -530,11 +530,17 @@ PY_ENT
           --sign "$DEVELOPER_ID_APP" \
           "$STAGE_PREFPANE/RecognizeMe.prefPane"
     else
+        local local_sign_name
         local local_sign_id
-        local_sign_id="$({ codesign -dvv "$inspect_app_path" 2>&1 || true; } | awk -F= '!f && /^Authority=Apple Development:/ {print $2; f=1}')"
+        local_sign_name="$({ codesign -dvv "$inspect_app_path" 2>&1 || true; } | awk -F= '!f && /^Authority=Apple Development:/ {print $2; f=1}')"
+        # codesign refuses a common name that matches more than one keychain certificate, which
+        # happens when a renewed certificate leaves a revoked duplicate behind; the SHA-1
+        # fingerprint always names exactly one identity.
+        local_sign_id="$({ security find-identity -v -p codesigning 2>/dev/null || true; } | awk -v name="$local_sign_name" 'name != "" && index($0, "\"" name "\"") && $0 !~ /CSSMERR|REVOKED/ {print $2; exit}')"
+        [ -n "$local_sign_id" ] || local_sign_id="$local_sign_name"
         if [ -n "$local_sign_id" ]; then
-            ACTIVE_SIGN_LABEL="$local_sign_id"
-            echo "    Re-signing Sparkle.framework and detritus-free bundles with Xcode identity: $local_sign_id"
+            ACTIVE_SIGN_LABEL="$local_sign_name$([ "$local_sign_id" != "$local_sign_name" ] && printf ' (%s)' "$local_sign_id")"
+            echo "    Re-signing Sparkle.framework and detritus-free bundles with Xcode identity: $local_sign_name"
             sign_sparkle_framework "$local_sign_id" "apple-development"
             codesign --force --options runtime \
               --entitlements "$app_entitlements" \
