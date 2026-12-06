@@ -1,0 +1,2270 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0168E76EF6CF1B01F1945647 /* UnlockAdjudicator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F8918CEE34092C95F31E0E1C /* UnlockAdjudicator.swift */;
+		};
+		02B658749F41B78358D788D5 /* FaceGlyphPaths.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EFBE28257C91C6F23808B94E /* FaceGlyphPaths.swift */;
+		};
+		038229BCEFDF445EDF12557C /* InfoPlist.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 25542B87A2BED89E40DFE4E4 /* InfoPlist.xcstrings */;
+		};
+		042DAEEFD7D7836A72966FEF /* RecognizeMeSettingsStore.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 08BFDE4C784BB9CF2453EEA4 /* RecognizeMeSettingsStore.swift */;
+		};
+		05F3143D8611C346212ABE13 /* Models in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1F0BB25E37433ABF7FACB6E3 /* Models */;
+		};
+		07323CF7346D5EC97494A894 /* RecognizeMeSettingsStore.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 08BFDE4C784BB9CF2453EEA4 /* RecognizeMeSettingsStore.swift */;
+		};
+		09A037AE0B039C76D80D3DE5 /* SparkleUpdateController.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00DA1FB449C729465D94428A /* SparkleUpdateController.swift */;
+		};
+		09FAE327132A616984F3DB9F /* Sparkle in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = D4FD58D69D5568A0E9230450 /* Sparkle */;
+		};
+		130C510992F3832F7F455E87 /* PAMPeerIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FEB39F5BC8BE677FDA2FC339 /* PAMPeerIdentity.swift */;
+		};
+		1521598A485A8043C0601CED /* AntiSpoofingSlot.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = A7BB3682DD969E418AAEC6AC /* AntiSpoofingSlot.swift */;
+		};
+		19CE453B00E2763BBE086DF4 /* LockScreenSessionMonitor.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0466DBABC6358EED9D8F36FE /* LockScreenSessionMonitor.swift */;
+		};
+		1E6EB602214494835603ED59 /* UniformCubicBSpline.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1360B812F17FD85C88EF6BA1 /* UniformCubicBSpline.swift */;
+		};
+		25785EDBE578C3605DC10A3D /* LockScreenAnimationEngine.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 67DF7D97CF8C64126873A89D /* LockScreenAnimationEngine.swift */;
+		};
+		266F0EC8F4C02047868B4DA7 /* LAUIBreathingEngine.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 145E32C74BCDD86BE641C691 /* LAUIBreathingEngine.swift */;
+		};
+		283A78DA82C374F1ADF24FEA /* FaceGlyphView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EB114B03ACDF7D2C6E104293 /* FaceGlyphView.swift */;
+		};
+		2999F9C5E9B4B4753F3B124F /* ProbabilityCalibrator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C87E814C3F6AB6723D0890ED /* ProbabilityCalibrator.swift */;
+		};
+		2FBEE3EA44D2AD1BABA9A180 /* NotchScreenGeometry.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D3ACD5E96E93BBB9DF7EC04E /* NotchScreenGeometry.swift */;
+		};
+		333F216B35163274F6A8C499 /* TutorialLayoutConstants.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = A24305DD3630FA7EF8E13770 /* TutorialLayoutConstants.swift */;
+		};
+		3929A30AC6C632EA97949274 /* LockScreenCameraFeed.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B4397EFE6ACFC38AD4A1ED0E /* LockScreenCameraFeed.swift */;
+		};
+		3940A0A2409A72D4ADE02C90 /* manifest.json in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7227307CFFA4441FB5D1ACD4 /* manifest.json */;
+		};
+		3DDD133EF07D58B11290CE51 /* PrefPaneViewModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F6EA5BBB4080313AD8846DEC /* PrefPaneViewModel.swift */;
+		};
+		45885786D215B53D0E7E10BE /* PAMAuthorizationPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 467DA7FD642851AA57FDF97D /* PAMAuthorizationPolicy.swift */;
+		};
+		45FD58D9FD2EE65B278E083B /* LockScreenNotchGeometry.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 39A23589932BE38F4645DF2B /* LockScreenNotchGeometry.swift */;
+		};
+		47F0EA5166D3A8D6A90D8F5C /* SharedUtilities.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BD6C601B9FA8F8A403195AF4 /* SharedUtilities.swift */;
+		};
+		488C99B8D1BB417CE903AA02 /* LockScreenPasswordInjector.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BB98DCE0FB290941AD472136 /* LockScreenPasswordInjector.swift */;
+		};
+		510AFA63255831E469D4B88D /* UniformCubicBSpline.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1360B812F17FD85C88EF6BA1 /* UniformCubicBSpline.swift */;
+		};
+		557D196370C1EC9B06CCB2F4 /* PasswordPromptMonitor.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E7BE1399F307027E52FCEA74 /* PasswordPromptMonitor.swift */;
+		};
+		5846D35D64E155E589A9A7A1 /* DualVerdictCoordinator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9ECC603E85B12A751064A2A9 /* DualVerdictCoordinator.swift */;
+		};
+		58B9F3537F8EE853E99E33A4 /* FeedbackArbiter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5E36670F8FFDB01EC8C69A35 /* FeedbackArbiter.swift */;
+		};
+		5C3912C2B0A092D16B1EE6AF /* LockScreenIslandViews.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6BFD842FCE83A42B340EB792 /* LockScreenIslandViews.swift */;
+		};
+		5E1DFFB2A2C96132D21884EC /* CAPackageBridge.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB93B6BFBCD5E1544748AF87 /* CAPackageBridge.swift */;
+		};
+		62CC4CA4EB1D8FC457D97D8A /* SkyLightSpaceBridge.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = ABC6FC095A00888B09EA230B /* SkyLightSpaceBridge.swift */;
+		};
+		63183773D88872C90A995D13 /* Localizable.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 219DCE4DC02330AB0A0214F3 /* Localizable.xcstrings */;
+		};
+		63CC5111FBE5B12F56CE38CC /* PoseBucketStore.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E51C713A4C7687DD9CFDD0AB /* PoseBucketStore.swift */;
+		};
+		6539816480189E588D2B0BED /* CaptureCoordinator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D30D15C6ED9CC0208697E544 /* CaptureCoordinator.swift */;
+		};
+		66B83AFFC54FFED73DD0E6ED /* AdjudicationBoundary.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6EB45A2E9DFF205DDEFDFCBC /* AdjudicationBoundary.swift */;
+		};
+		6A21427BDB101B77CA127C8B /* LockScreenSpaceManager.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 666CE8B9E40187D097AFB88E /* LockScreenSpaceManager.swift */;
+		};
+		6A4575FACB072A77A4C004CC /* TutorialView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2134A37F89490053D5BCE72F /* TutorialView.swift */;
+		};
+		6C60A5BC4E4F41A57BBE4F02 /* Licenses in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = F2E70EEB8123E6B340C3C022 /* Licenses */;
+		};
+		6DDA7FCD89FAEB53039BD814 /* TemplateEvolutionAlgorithms.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = AB2EB251014A30B9E5F25326 /* TemplateEvolutionAlgorithms.swift */;
+		};
+		6EFA1EBD0F9C5D75A472ACE1 /* RecognitionPipelineRuntime.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EA6A3EC95AD4DAC87C187997 /* RecognitionPipelineRuntime.swift */;
+		};
+		6FD4C016E6B4572AF890F999 /* AgentPermissionsAndLoginItem.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BDA1B83D570CC98D695B5B4F /* AgentPermissionsAndLoginItem.swift */;
+		};
+		7118097F6B552DF919A1879C /* RecognizeMeApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3782FB6965170D485669F6BA /* RecognizeMeApp.swift */;
+		};
+		74553DAA4273D57473C57C97 /* LockScreenUnlockGate.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5A6A71F5C80785B8D0EE4B60 /* LockScreenUnlockGate.swift */;
+		};
+		74BE31554347BF0799816559 /* CaptureRingAndCheckmarkView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1D4C014A61AFC3330E9A152C /* CaptureRingAndCheckmarkView.swift */;
+		};
+		751BCAE418D688760A48C757 /* NotchPanelController.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = AF2647A264B303E372150E63 /* NotchPanelController.swift */;
+		};
+		755DE884120DBFB50C4B2125 /* Localization.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C054B2C9C00A75FDA85320C9 /* Localization.swift */;
+		};
+		76B29A3C48C351E90A28D0EB /* BiometricCarouselTiming.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 14E085E78A73236F6B7030BD /* BiometricCarouselTiming.swift */;
+		};
+		79003B3A4A9ADEC9C52FAA3B /* Localization.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C054B2C9C00A75FDA85320C9 /* Localization.swift */;
+		};
+		7BC2BE58092EA630CED53DFE /* RecognizeMePrefPane.icns in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = B62F036CCB56B22B1EDB6918 /* RecognizeMePrefPane.icns */;
+		};
+		7C207FB140CA196A81AF38E6 /* TutorialStrings.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FC539B7A6A659CC090DDE990 /* TutorialStrings.swift */;
+		};
+		8088E4F8832EB5CFC018FBCE /* EscrowSecretVault.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 678447A723A831D2641EC86B /* EscrowSecretVault.swift */;
+		};
+		8222CE572709A7E45E6608B3 /* NotchPanelShape.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B317C74F4500375920E7219B /* NotchPanelShape.swift */;
+		};
+		8353AB7704092E440B6ED053 /* LockScreenCAGlyphViews.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 191BE69D9D21FB68FAA53B43 /* LockScreenCAGlyphViews.swift */;
+		};
+		83A3EEC9E4582E2C550909EE /* RecognizeMeCommandIPC.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 47D11E07A6B3B842EE9930AA /* RecognizeMeCommandIPC.swift */;
+		};
+		8D57F63D3F59416AE565A350 /* CardinalPosesTimeoutView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 155B7D39DB40AFB72E8DBD73 /* CardinalPosesTimeoutView.swift */;
+		};
+		8EBBE8131A59ED6557E883CD /* AuthorizationPromptAuthenticator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6D50B07C2A97BE84E460FA6C /* AuthorizationPromptAuthenticator.swift */;
+		};
+		905F5C2C1D04E829D6843B1E /* ArcFaceCoreMLProvider.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8C133F85B740742D8D0A8195 /* ArcFaceCoreMLProvider.swift */;
+		};
+		91FB40F0CEEC11AAACCD3B31 /* AuthenticationSession.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4E049AC80572D602936062B5 /* AuthenticationSession.swift */;
+		};
+		973302766461215A815A483A /* PAMPeerIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FEB39F5BC8BE677FDA2FC339 /* PAMPeerIdentity.swift */;
+		};
+		99A3639D949AE54A63A5C184 /* AmbientLightSensorReader.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 01072084D3CEE25DC132C4B5 /* AmbientLightSensorReader.swift */;
+		};
+		9A0BBC7353943CBE8C70F3B8 /* EnrollmentFailureView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5E518F2AA81336803E919FCF /* EnrollmentFailureView.swift */;
+		};
+		9E59714060DFD47DE5FC3A02 /* FaceCaptureEngine.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F3068E71D75345C7AD59C195 /* FaceCaptureEngine.swift */;
+		};
+		A14554F79F03D238E6576B3C /* TutorialAnimationView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3FCE281804FB5272BE57241C /* TutorialAnimationView.swift */;
+		};
+		A73CC54AE7C4968E1994CE8A /* LockScreenSoundFeedback.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D0FDE4180E801990C78330D9 /* LockScreenSoundFeedback.swift */;
+		};
+		A8AB18024604FC0F1960D1B8 /* FullWidthPillButton.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34D9B7FA140F1051A7CF5186 /* FullWidthPillButton.swift */;
+		};
+		A9869292E8B5CC560C935613 /* NotchCaptureView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 20573A1248D70438339008DC /* NotchCaptureView.swift */;
+		};
+		AA315E1ADBF41B93F5A12BF5 /* AntiSpoofCoreMLProvider.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FAFCD53CD31BDBE66E86A939 /* AntiSpoofCoreMLProvider.swift */;
+		};
+		B048F1B5C9B0D069730FF723 /* ContentView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = AC95A59EB2DBD3B26E1F355D /* ContentView.swift */;
+		};
+		B1B54E35F490026FE381416C /* PAMAuthorizationService.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 27B89EB78B0B98801356DC2D /* PAMAuthorizationService.swift */;
+		};
+		B1E7E31AA52747704B2DE28D /* LockScreenUnlockAgent.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 01BA53BE07E8599342191A84 /* LockScreenUnlockAgent.swift */;
+		};
+		B50A34085DD32B7EB82EB643 /* LockScreenCA in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4BC2678586105394C4862226 /* LockScreenCA */;
+		};
+		B697C3708BE7DA92F0924A02 /* RecognizeMeCommandIPC.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 47D11E07A6B3B842EE9930AA /* RecognizeMeCommandIPC.swift */;
+		};
+		B73B379C7C1BD8EC4BBFC807 /* FaceGlyphPaths.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EFBE28257C91C6F23808B94E /* FaceGlyphPaths.swift */;
+		};
+		B7ADAFB28C9C00A42F38DF43 /* FaceCaptureTypes.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0CACA1A7B3A55621BB5ED801 /* FaceCaptureTypes.swift */;
+		};
+		B82C6E3784101CADF91B6EE0 /* FirstLaunchSetupView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1A4F976FD37089737A8CF73A /* FirstLaunchSetupView.swift */;
+		};
+		B9595BB00B65E47CD3B8AC3D /* EnrollmentCompleteView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1C7D97380F9FA61A8B354E6C /* EnrollmentCompleteView.swift */;
+		};
+		BA7E0F987B0D41C2C1273205 /* LAUIShakeAnimationBuilder.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0CE3238707DA5BB8D0FC0631 /* LAUIShakeAnimationBuilder.swift */;
+		};
+		BCDEDF106967D7CF219C2AC8 /* Assets.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4BC4495A073AA64D42D1E465 /* Assets.xcassets */;
+		};
+		BF3E76597F25A3AC73C5ED47 /* AntiSpoofLiveness.mlpackage in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = AA4458438935FD111FDA5C00 /* AntiSpoofLiveness.mlpackage */;
+		};
+		C10922DACFDEA06FB5CB0CE8 /* RecognizeMePrefPane.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 498E9E8AC4E1FE37C8C1B705 /* RecognizeMePrefPane.swift */;
+		};
+		C1D4F5BC5439F1A226E6D050 /* SharedUtilities.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BD6C601B9FA8F8A403195AF4 /* SharedUtilities.swift */;
+		};
+		C1F7E3A8801758B25873D6AC /* manifest.json in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7227307CFFA4441FB5D1ACD4 /* manifest.json */;
+		};
+		C2963F0E03304D0980D5637D /* RecognizeMePrefPaneView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2A593BB545FF456F67C91EA5 /* RecognizeMePrefPaneView.swift */;
+		};
+		C2D3AFED197E40EC5F8200D9 /* SoundEffectPlayer.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 89168B5C45B4BB7C68A82814 /* SoundEffectPlayer.swift */;
+		};
+		C38CAD9C79DB3E01AD73FF7E /* FaceCapturePipelineWorker.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8BFC835CA6F3F085E30F364E /* FaceCapturePipelineWorker.swift */;
+		};
+		C4143F06EC57E5CFF3C925E8 /* LockScreenCAGlyphViews+Deterministic.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = A5D8BF282A58D712FC849765 /* LockScreenCAGlyphViews+Deterministic.swift */;
+		};
+		C41E8D5F59795E392861D047 /* LockScreenIslandPanelController.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 45B6F5D22E5D8D6D237A0F02 /* LockScreenIslandPanelController.swift */;
+		};
+		C440C17CD6824629CF6BCD11 /* CircularFaceIconRenderer.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DD86B1DADB90ECB2EA92EEF1 /* CircularFaceIconRenderer.swift */;
+		};
+		C7D34E9046D35CC18011F381 /* CaptureCoordinator+DemoScenarios.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D4CBA2320E6BC2A3FBF5C8BC /* CaptureCoordinator+DemoScenarios.swift */;
+		};
+		C95F0606521B1E18ABE829C9 /* FacePrintTypes.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D75238481AF10B58968DEDC9 /* FacePrintTypes.swift */;
+		};
+		CCFCA13C605F823A177B0DDA /* Sounds in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = B57CAB9FEC4EF2E79FABEDE3 /* Sounds */;
+		};
+		D0518634766CFCF6039A778D /* CircularFaceIconRenderer.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DD86B1DADB90ECB2EA92EEF1 /* CircularFaceIconRenderer.swift */;
+		};
+		D4E25C240F78D0FC75F4D127 /* PasswordPromptPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 920421A5A2215CA8443CBCB5 /* PasswordPromptPolicy.swift */;
+		};
+		D818C92366A818AD40CE20B0 /* faceAnimation_03.ca in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5D8753619A5E711DF60962B6 /* faceAnimation_03.ca */;
+		};
+		DA114A10600B56983D555BCC /* CaptureModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5469CFFA6DD7064857A22EF9 /* CaptureModels.swift */;
+		};
+		DAACB129490BDBA3A13A194A /* FaceAligner.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 96FB73DEFA8DCF82B094E6B3 /* FaceAligner.swift */;
+		};
+		E232E42759F387783DB897EC /* Localizable.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 219DCE4DC02330AB0A0214F3 /* Localizable.xcstrings */;
+		};
+		E67736A2DB9AED84E29BBB26 /* EnrollmentSession.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9CFA0DEB6EAF64B4B7AD2ED7 /* EnrollmentSession.swift */;
+		};
+		E7FAC10616A02EF61F41BE94 /* TemplateVault.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4750C632C356C0FA9A15D4E6 /* TemplateVault.swift */;
+		};
+		E9613552A9FFCF072D29761D /* LockScreenIslandController.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0D7B7EC20BC40C9EB2ABD45A /* LockScreenIslandController.swift */;
+		};
+		ECC653E16241EE4702400939 /* AuthorizationPromptHUD.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9975F2936DACD5D70512DAB6 /* AuthorizationPromptHUD.swift */;
+		};
+		EDFFD3E53D45299924B64A2F /* PoseBucketClassifier.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 11B492A69A9F3D2A1F59B810 /* PoseBucketClassifier.swift */;
+		};
+		EE52895BAC68D59D6825C15D /* AntiSpoofModelManifest.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 62B55559BFFC31BFA03FF7FC /* AntiSpoofModelManifest.swift */;
+		};
+		EEB145DF47B8E5B25821359D /* FaceCropExtractor.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1DD14CF0D52270414DC9B47B /* FaceCropExtractor.swift */;
+		};
+		F4A0F769EB1824E37290C467 /* AntiSpoofModelManifest.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 62B55559BFFC31BFA03FF7FC /* AntiSpoofModelManifest.swift */;
+		};
+		F56BB5695D68CAC6DCF3B2DE /* AppWaitingView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 230B5F6467C5A19D72908E91 /* AppWaitingView.swift */;
+		};
+		F5757EB58C193802E5C2FBF0 /* AuthorizationPromptCoordinator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2F459EFCED8EEEB0AF48D0CA /* AuthorizationPromptCoordinator.swift */;
+		};
+		F8640E32427969C3C393A9BD /* IdentityMatcher.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8E01FBCE60254594697482EC /* IdentityMatcher.swift */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00DA1FB449C729465D94428A /* SparkleUpdateController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SparkleUpdateController.swift;
+			path = RecognizeMe/Agent/SparkleUpdateController.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		01072084D3CEE25DC132C4B5 /* AmbientLightSensorReader.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AmbientLightSensorReader.swift;
+			path = RecognizeMe/Capture/Engine/AmbientLightSensorReader.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		01BA53BE07E8599342191A84 /* LockScreenUnlockAgent.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenUnlockAgent.swift;
+			path = RecognizeMe/Agent/LockScreenUnlockAgent.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		0466DBABC6358EED9D8F36FE /* LockScreenSessionMonitor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenSessionMonitor.swift;
+			path = RecognizeMe/LockScreen/LockScreenSessionMonitor.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		08BFDE4C784BB9CF2453EEA4 /* RecognizeMeSettingsStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RecognizeMeSettingsStore.swift;
+			path = RecognizeMeShared/RecognizeMeSettingsStore.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		0CACA1A7B3A55621BB5ED801 /* FaceCaptureTypes.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceCaptureTypes.swift;
+			path = RecognizeMe/Capture/Engine/FaceCaptureTypes.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		0CE3238707DA5BB8D0FC0631 /* LAUIShakeAnimationBuilder.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LAUIShakeAnimationBuilder.swift;
+			path = RecognizeMe/LockScreen/LAUIShakeAnimationBuilder.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		0D7B7EC20BC40C9EB2ABD45A /* LockScreenIslandController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenIslandController.swift;
+			path = RecognizeMe/LockScreen/LockScreenIslandController.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		11B492A69A9F3D2A1F59B810 /* PoseBucketClassifier.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PoseBucketClassifier.swift;
+			path = RecognizeMe/Capture/Engine/PoseBucketClassifier.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1360B812F17FD85C88EF6BA1 /* UniformCubicBSpline.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = UniformCubicBSpline.swift;
+			path = RecognizeMeShared/UniformCubicBSpline.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		145E32C74BCDD86BE641C691 /* LAUIBreathingEngine.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LAUIBreathingEngine.swift;
+			path = RecognizeMe/LockScreen/LAUIBreathingEngine.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		14E085E78A73236F6B7030BD /* BiometricCarouselTiming.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = BiometricCarouselTiming.swift;
+			path = RecognizeMe/LockScreen/BiometricCarouselTiming.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		155B7D39DB40AFB72E8DBD73 /* CardinalPosesTimeoutView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CardinalPosesTimeoutView.swift;
+			path = RecognizeMe/Capture/AppStates/CardinalPosesTimeoutView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		191BE69D9D21FB68FAA53B43 /* LockScreenCAGlyphViews.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenCAGlyphViews.swift;
+			path = RecognizeMe/LockScreen/LockScreenCAGlyphViews.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1A4F976FD37089737A8CF73A /* FirstLaunchSetupView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FirstLaunchSetupView.swift;
+			path = RecognizeMe/Agent/FirstLaunchSetupView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1C7D97380F9FA61A8B354E6C /* EnrollmentCompleteView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = EnrollmentCompleteView.swift;
+			path = RecognizeMe/Capture/AppStates/EnrollmentCompleteView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1D4C014A61AFC3330E9A152C /* CaptureRingAndCheckmarkView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CaptureRingAndCheckmarkView.swift;
+			path = RecognizeMe/Notch/CaptureRingAndCheckmarkView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1DD14CF0D52270414DC9B47B /* FaceCropExtractor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceCropExtractor.swift;
+			path = RecognizeMe/Capture/Engine/FaceCropExtractor.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1F0BB25E37433ABF7FACB6E3 /* Models */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			name = Models;
+			path = Resources/Models;
+			sourceTree = SOURCE_ROOT;
+		};
+		20573A1248D70438339008DC /* NotchCaptureView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = NotchCaptureView.swift;
+			path = RecognizeMe/Notch/NotchCaptureView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		2134A37F89490053D5BCE72F /* TutorialView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TutorialView.swift;
+			path = RecognizeMe/Tutorial/TutorialView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		219DCE4DC02330AB0A0214F3 /* Localizable.xcstrings */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file.xcstrings;
+			name = Localizable.xcstrings;
+			path = RecognizeMeShared/Localizable.xcstrings;
+			sourceTree = SOURCE_ROOT;
+		};
+		230B5F6467C5A19D72908E91 /* AppWaitingView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AppWaitingView.swift;
+			path = RecognizeMe/Capture/AppStates/AppWaitingView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		25542B87A2BED89E40DFE4E4 /* InfoPlist.xcstrings */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file.xcstrings;
+			name = InfoPlist.xcstrings;
+			path = RecognizeMe/InfoPlist.xcstrings;
+			sourceTree = SOURCE_ROOT;
+		};
+		27B89EB78B0B98801356DC2D /* PAMAuthorizationService.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PAMAuthorizationService.swift;
+			path = RecognizeMe/Agent/PAMAuthorizationService.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		2A593BB545FF456F67C91EA5 /* RecognizeMePrefPaneView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RecognizeMePrefPaneView.swift;
+			path = RecognizeMeSettings/RecognizeMePrefPaneView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		2F459EFCED8EEEB0AF48D0CA /* AuthorizationPromptCoordinator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AuthorizationPromptCoordinator.swift;
+			path = RecognizeMe/Agent/AuthorizationPromptCoordinator.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		34D9B7FA140F1051A7CF5186 /* FullWidthPillButton.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FullWidthPillButton.swift;
+			path = RecognizeMe/Tutorial/FullWidthPillButton.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		3782FB6965170D485669F6BA /* RecognizeMeApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RecognizeMeApp.swift;
+			path = RecognizeMe/RecognizeMeApp.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		39A23589932BE38F4645DF2B /* LockScreenNotchGeometry.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenNotchGeometry.swift;
+			path = RecognizeMe/LockScreen/LockScreenNotchGeometry.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		3FCE281804FB5272BE57241C /* TutorialAnimationView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TutorialAnimationView.swift;
+			path = RecognizeMe/Tutorial/TutorialAnimationView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		45B6F5D22E5D8D6D237A0F02 /* LockScreenIslandPanelController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenIslandPanelController.swift;
+			path = RecognizeMe/LockScreen/LockScreenIslandPanelController.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		467DA7FD642851AA57FDF97D /* PAMAuthorizationPolicy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PAMAuthorizationPolicy.swift;
+			path = RecognizeMe/Agent/PAMAuthorizationPolicy.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		46F8C98E5FF3F9CD8084C34A /* RecognizeMeSettings-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = "RecognizeMeSettings-Info.plist";
+			path = "Packaging/RecognizeMeSettings-Info.plist";
+			sourceTree = SOURCE_ROOT;
+		};
+		4750C632C356C0FA9A15D4E6 /* TemplateVault.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TemplateVault.swift;
+			path = RecognizeMe/Pipeline/Adjudication/TemplateVault.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		47D11E07A6B3B842EE9930AA /* RecognizeMeCommandIPC.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RecognizeMeCommandIPC.swift;
+			path = RecognizeMeShared/RecognizeMeCommandIPC.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		498E9E8AC4E1FE37C8C1B705 /* RecognizeMePrefPane.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RecognizeMePrefPane.swift;
+			path = RecognizeMeSettings/RecognizeMePrefPane.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		4BC2678586105394C4862226 /* LockScreenCA */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			name = LockScreenCA;
+			path = Resources/LockScreenCA;
+			sourceTree = SOURCE_ROOT;
+		};
+		4BC4495A073AA64D42D1E465 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = Assets.xcassets;
+			path = RecognizeMe/Assets.xcassets;
+			sourceTree = SOURCE_ROOT;
+		};
+		4E049AC80572D602936062B5 /* AuthenticationSession.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AuthenticationSession.swift;
+			path = RecognizeMe/Pipeline/Sessions/AuthenticationSession.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		5469CFFA6DD7064857A22EF9 /* CaptureModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CaptureModels.swift;
+			path = RecognizeMe/Capture/CaptureModels.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		5A6A71F5C80785B8D0EE4B60 /* LockScreenUnlockGate.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenUnlockGate.swift;
+			path = RecognizeMe/Agent/LockScreenUnlockGate.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		5D8753619A5E711DF60962B6 /* faceAnimation_03.ca */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			name = faceAnimation_03.ca;
+			path = Resources/faceAnimation_03.ca;
+			sourceTree = SOURCE_ROOT;
+		};
+		5E36670F8FFDB01EC8C69A35 /* FeedbackArbiter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FeedbackArbiter.swift;
+			path = RecognizeMe/Capture/Engine/FeedbackArbiter.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		5E518F2AA81336803E919FCF /* EnrollmentFailureView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = EnrollmentFailureView.swift;
+			path = RecognizeMe/Capture/AppStates/EnrollmentFailureView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		62B55559BFFC31BFA03FF7FC /* AntiSpoofModelManifest.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AntiSpoofModelManifest.swift;
+			path = RecognizeMeShared/AntiSpoofModelManifest.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		666CE8B9E40187D097AFB88E /* LockScreenSpaceManager.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenSpaceManager.swift;
+			path = RecognizeMe/LockScreen/LockScreenSpaceManager.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		678447A723A831D2641EC86B /* EscrowSecretVault.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = EscrowSecretVault.swift;
+			path = RecognizeMe/Pipeline/Adjudication/EscrowSecretVault.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		67DF7D97CF8C64126873A89D /* LockScreenAnimationEngine.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenAnimationEngine.swift;
+			path = RecognizeMe/LockScreen/LockScreenAnimationEngine.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		6BFD842FCE83A42B340EB792 /* LockScreenIslandViews.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenIslandViews.swift;
+			path = RecognizeMe/LockScreen/LockScreenIslandViews.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		6D50B07C2A97BE84E460FA6C /* AuthorizationPromptAuthenticator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AuthorizationPromptAuthenticator.swift;
+			path = RecognizeMe/Agent/AuthorizationPromptAuthenticator.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		6EB45A2E9DFF205DDEFDFCBC /* AdjudicationBoundary.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AdjudicationBoundary.swift;
+			path = RecognizeMe/Pipeline/Boundary/AdjudicationBoundary.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7227307CFFA4441FB5D1ACD4 /* manifest.json */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json;
+			name = manifest.json;
+			path = Models/AntiSpoofLiveness/manifest.json;
+			sourceTree = SOURCE_ROOT;
+		};
+		766FA823A33D43962B00A445 /* RecognizeMe.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = RecognizeMe.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		89168B5C45B4BB7C68A82814 /* SoundEffectPlayer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SoundEffectPlayer.swift;
+			path = RecognizeMe/Capture/SoundEffectPlayer.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		8BFC835CA6F3F085E30F364E /* FaceCapturePipelineWorker.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceCapturePipelineWorker.swift;
+			path = RecognizeMe/Capture/Engine/FaceCapturePipelineWorker.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		8C133F85B740742D8D0A8195 /* ArcFaceCoreMLProvider.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ArcFaceCoreMLProvider.swift;
+			path = RecognizeMe/Pipeline/Models/ArcFaceCoreMLProvider.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		8E01FBCE60254594697482EC /* IdentityMatcher.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = IdentityMatcher.swift;
+			path = RecognizeMe/Pipeline/Matching/IdentityMatcher.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		920421A5A2215CA8443CBCB5 /* PasswordPromptPolicy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PasswordPromptPolicy.swift;
+			path = RecognizeMe/Agent/PasswordPromptPolicy.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		96FB73DEFA8DCF82B094E6B3 /* FaceAligner.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceAligner.swift;
+			path = RecognizeMe/Pipeline/Models/FaceAligner.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		9975F2936DACD5D70512DAB6 /* AuthorizationPromptHUD.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AuthorizationPromptHUD.swift;
+			path = RecognizeMe/Agent/AuthorizationPromptHUD.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		9CFA0DEB6EAF64B4B7AD2ED7 /* EnrollmentSession.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = EnrollmentSession.swift;
+			path = RecognizeMe/Pipeline/Sessions/EnrollmentSession.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		9ECC603E85B12A751064A2A9 /* DualVerdictCoordinator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = DualVerdictCoordinator.swift;
+			path = RecognizeMe/Pipeline/Matching/DualVerdictCoordinator.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		A24305DD3630FA7EF8E13770 /* TutorialLayoutConstants.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TutorialLayoutConstants.swift;
+			path = RecognizeMe/Tutorial/TutorialLayoutConstants.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		A5D8BF282A58D712FC849765 /* LockScreenCAGlyphViews+Deterministic.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "LockScreenCAGlyphViews+Deterministic.swift";
+			path = "RecognizeMe/LockScreen/LockScreenCAGlyphViews+Deterministic.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		A7BB3682DD969E418AAEC6AC /* AntiSpoofingSlot.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AntiSpoofingSlot.swift;
+			path = RecognizeMe/Pipeline/AntiSpoofing/AntiSpoofingSlot.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		AA4458438935FD111FDA5C00 /* AntiSpoofLiveness.mlpackage */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.mlpackage;
+			name = AntiSpoofLiveness.mlpackage;
+			path = Models/AntiSpoofLiveness/AntiSpoofLiveness.mlpackage;
+			sourceTree = SOURCE_ROOT;
+		};
+		AB2EB251014A30B9E5F25326 /* TemplateEvolutionAlgorithms.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TemplateEvolutionAlgorithms.swift;
+			path = RecognizeMe/Pipeline/Adjudication/TemplateEvolutionAlgorithms.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		ABC6FC095A00888B09EA230B /* SkyLightSpaceBridge.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SkyLightSpaceBridge.swift;
+			path = RecognizeMe/LockScreen/SkyLightSpaceBridge.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		AC95A59EB2DBD3B26E1F355D /* ContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ContentView.swift;
+			path = RecognizeMe/ContentView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		AF2647A264B303E372150E63 /* NotchPanelController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = NotchPanelController.swift;
+			path = RecognizeMe/Notch/NotchPanelController.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		B317C74F4500375920E7219B /* NotchPanelShape.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = NotchPanelShape.swift;
+			path = RecognizeMe/Notch/NotchPanelShape.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		B4397EFE6ACFC38AD4A1ED0E /* LockScreenCameraFeed.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenCameraFeed.swift;
+			path = RecognizeMe/Agent/LockScreenCameraFeed.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		B57CAB9FEC4EF2E79FABEDE3 /* Sounds */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			name = Sounds;
+			path = Resources/Sounds;
+			sourceTree = SOURCE_ROOT;
+		};
+		B62F036CCB56B22B1EDB6918 /* RecognizeMePrefPane.icns */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.icns;
+			name = RecognizeMePrefPane.icns;
+			path = RecognizeMeSettings/Resources/RecognizeMePrefPane.icns;
+			sourceTree = SOURCE_ROOT;
+		};
+		B9B62EDBC8802DDFD27C9DC8 /* RecognizeMe.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			name = RecognizeMe.entitlements;
+			path = RecognizeMe/RecognizeMe.entitlements;
+			sourceTree = SOURCE_ROOT;
+		};
+		BB98DCE0FB290941AD472136 /* LockScreenPasswordInjector.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenPasswordInjector.swift;
+			path = RecognizeMe/Agent/LockScreenPasswordInjector.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		BD6C601B9FA8F8A403195AF4 /* SharedUtilities.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SharedUtilities.swift;
+			path = RecognizeMeShared/SharedUtilities.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		BDA1B83D570CC98D695B5B4F /* AgentPermissionsAndLoginItem.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AgentPermissionsAndLoginItem.swift;
+			path = RecognizeMe/Agent/AgentPermissionsAndLoginItem.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		C054B2C9C00A75FDA85320C9 /* Localization.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Localization.swift;
+			path = RecognizeMeShared/Localization.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		C87E814C3F6AB6723D0890ED /* ProbabilityCalibrator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ProbabilityCalibrator.swift;
+			path = RecognizeMe/Pipeline/Calibration/ProbabilityCalibrator.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		D0FDE4180E801990C78330D9 /* LockScreenSoundFeedback.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LockScreenSoundFeedback.swift;
+			path = RecognizeMe/LockScreen/LockScreenSoundFeedback.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		D30D15C6ED9CC0208697E544 /* CaptureCoordinator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CaptureCoordinator.swift;
+			path = RecognizeMe/Capture/CaptureCoordinator.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		D3ACD5E96E93BBB9DF7EC04E /* NotchScreenGeometry.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = NotchScreenGeometry.swift;
+			path = RecognizeMe/Notch/NotchScreenGeometry.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		D4CBA2320E6BC2A3FBF5C8BC /* CaptureCoordinator+DemoScenarios.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "CaptureCoordinator+DemoScenarios.swift";
+			path = "RecognizeMe/Capture/CaptureCoordinator+DemoScenarios.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D75238481AF10B58968DEDC9 /* FacePrintTypes.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FacePrintTypes.swift;
+			path = RecognizeMe/Pipeline/Models/FacePrintTypes.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		DD86B1DADB90ECB2EA92EEF1 /* CircularFaceIconRenderer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CircularFaceIconRenderer.swift;
+			path = RecognizeMeShared/CircularFaceIconRenderer.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		E12A5AA7F9F15026BE2F3A5E /* RecognizeMe-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = "RecognizeMe-Info.plist";
+			path = "Packaging/RecognizeMe-Info.plist";
+			sourceTree = SOURCE_ROOT;
+		};
+		E51C713A4C7687DD9CFDD0AB /* PoseBucketStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PoseBucketStore.swift;
+			path = RecognizeMe/Capture/Engine/PoseBucketStore.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		E7BE1399F307027E52FCEA74 /* PasswordPromptMonitor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PasswordPromptMonitor.swift;
+			path = RecognizeMe/Agent/PasswordPromptMonitor.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		E83493929732AF029720F4DB /* RecognizeMe.prefPane */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = RecognizeMe.prefPane;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EA6A3EC95AD4DAC87C187997 /* RecognitionPipelineRuntime.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RecognitionPipelineRuntime.swift;
+			path = RecognizeMe/Pipeline/RecognitionPipelineRuntime.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		EB114B03ACDF7D2C6E104293 /* FaceGlyphView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceGlyphView.swift;
+			path = RecognizeMe/FaceGlyph/FaceGlyphView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		EFBE28257C91C6F23808B94E /* FaceGlyphPaths.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceGlyphPaths.swift;
+			path = RecognizeMeShared/FaceGlyphPaths.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		F2E70EEB8123E6B340C3C022 /* Licenses */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			name = Licenses;
+			path = Resources/Licenses;
+			sourceTree = SOURCE_ROOT;
+		};
+		F3068E71D75345C7AD59C195 /* FaceCaptureEngine.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = FaceCaptureEngine.swift;
+			path = RecognizeMe/Capture/Engine/FaceCaptureEngine.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		F6EA5BBB4080313AD8846DEC /* PrefPaneViewModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PrefPaneViewModel.swift;
+			path = RecognizeMeSettings/PrefPaneViewModel.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		F8918CEE34092C95F31E0E1C /* UnlockAdjudicator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = UnlockAdjudicator.swift;
+			path = RecognizeMe/Pipeline/Adjudication/UnlockAdjudicator.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		FAFCD53CD31BDBE66E86A939 /* AntiSpoofCoreMLProvider.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AntiSpoofCoreMLProvider.swift;
+			path = RecognizeMe/Pipeline/AntiSpoofing/AntiSpoofCoreMLProvider.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		FB93B6BFBCD5E1544748AF87 /* CAPackageBridge.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CAPackageBridge.swift;
+			path = RecognizeMe/Tutorial/CAPackageBridge.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		FC539B7A6A659CC090DDE990 /* TutorialStrings.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TutorialStrings.swift;
+			path = RecognizeMe/Tutorial/TutorialStrings.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		FEB39F5BC8BE677FDA2FC339 /* PAMPeerIdentity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PAMPeerIdentity.swift;
+			path = RecognizeMeShared/PAMPeerIdentity.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0F3D41964B3E1C4A8041A240 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1D96911DF5C69EDCDA0C90A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09FAE327132A616984F3DB9F /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05033E8ED1970033B02D06A6 /* Sessions */ = {
+			isa = PBXGroup;
+			children = (
+				4E049AC80572D602936062B5 /* AuthenticationSession.swift */,
+				9CFA0DEB6EAF64B4B7AD2ED7 /* EnrollmentSession.swift */,
+			);
+			name = Sessions;
+			sourceTree = "<group>";
+		};
+		09690F10E57C71C5CA74D2E4 /* Calibration */ = {
+			isa = PBXGroup;
+			children = (
+				C87E814C3F6AB6723D0890ED /* ProbabilityCalibrator.swift */,
+			);
+			name = Calibration;
+			sourceTree = "<group>";
+		};
+		216499EAF4ECAE15979949BB /* Matching */ = {
+			isa = PBXGroup;
+			children = (
+				9ECC603E85B12A751064A2A9 /* DualVerdictCoordinator.swift */,
+				8E01FBCE60254594697482EC /* IdentityMatcher.swift */,
+			);
+			name = Matching;
+			sourceTree = "<group>";
+		};
+		26B1062C43D91E5AB2E253C5 /* AntiSpoofing */ = {
+			isa = PBXGroup;
+			children = (
+				FAFCD53CD31BDBE66E86A939 /* AntiSpoofCoreMLProvider.swift */,
+				A7BB3682DD969E418AAEC6AC /* AntiSpoofingSlot.swift */,
+			);
+			name = AntiSpoofing;
+			sourceTree = "<group>";
+		};
+		2DC78AB1B0363DED2AF9D520 /* Agent */ = {
+			isa = PBXGroup;
+			children = (
+				BDA1B83D570CC98D695B5B4F /* AgentPermissionsAndLoginItem.swift */,
+				6D50B07C2A97BE84E460FA6C /* AuthorizationPromptAuthenticator.swift */,
+				2F459EFCED8EEEB0AF48D0CA /* AuthorizationPromptCoordinator.swift */,
+				9975F2936DACD5D70512DAB6 /* AuthorizationPromptHUD.swift */,
+				1A4F976FD37089737A8CF73A /* FirstLaunchSetupView.swift */,
+				B4397EFE6ACFC38AD4A1ED0E /* LockScreenCameraFeed.swift */,
+				BB98DCE0FB290941AD472136 /* LockScreenPasswordInjector.swift */,
+				01BA53BE07E8599342191A84 /* LockScreenUnlockAgent.swift */,
+				5A6A71F5C80785B8D0EE4B60 /* LockScreenUnlockGate.swift */,
+				467DA7FD642851AA57FDF97D /* PAMAuthorizationPolicy.swift */,
+				27B89EB78B0B98801356DC2D /* PAMAuthorizationService.swift */,
+				E7BE1399F307027E52FCEA74 /* PasswordPromptMonitor.swift */,
+				920421A5A2215CA8443CBCB5 /* PasswordPromptPolicy.swift */,
+				00DA1FB449C729465D94428A /* SparkleUpdateController.swift */,
+			);
+			name = Agent;
+			sourceTree = "<group>";
+		};
+		3176E2F87BC66AFB7AFDF318 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				766FA823A33D43962B00A445 /* RecognizeMe.app */,
+				E83493929732AF029720F4DB /* RecognizeMe.prefPane */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3C1AF29EC24366831C493732 /* Notch */ = {
+			isa = PBXGroup;
+			children = (
+				1D4C014A61AFC3330E9A152C /* CaptureRingAndCheckmarkView.swift */,
+				20573A1248D70438339008DC /* NotchCaptureView.swift */,
+				AF2647A264B303E372150E63 /* NotchPanelController.swift */,
+				B317C74F4500375920E7219B /* NotchPanelShape.swift */,
+				D3ACD5E96E93BBB9DF7EC04E /* NotchScreenGeometry.swift */,
+			);
+			name = Notch;
+			sourceTree = "<group>";
+		};
+		478C09CDF36966C2515021CA /* Packaging */ = {
+			isa = PBXGroup;
+			children = (
+				E12A5AA7F9F15026BE2F3A5E /* RecognizeMe-Info.plist */,
+				46F8C98E5FF3F9CD8084C34A /* RecognizeMeSettings-Info.plist */,
+			);
+			name = Packaging;
+			sourceTree = "<group>";
+		};
+		4FE078245310B7EDE3CE5308 /* RecognizeMeShared */ = {
+			isa = PBXGroup;
+			children = (
+				62B55559BFFC31BFA03FF7FC /* AntiSpoofModelManifest.swift */,
+				DD86B1DADB90ECB2EA92EEF1 /* CircularFaceIconRenderer.swift */,
+				EFBE28257C91C6F23808B94E /* FaceGlyphPaths.swift */,
+				219DCE4DC02330AB0A0214F3 /* Localizable.xcstrings */,
+				C054B2C9C00A75FDA85320C9 /* Localization.swift */,
+				FEB39F5BC8BE677FDA2FC339 /* PAMPeerIdentity.swift */,
+				47D11E07A6B3B842EE9930AA /* RecognizeMeCommandIPC.swift */,
+				08BFDE4C784BB9CF2453EEA4 /* RecognizeMeSettingsStore.swift */,
+				BD6C601B9FA8F8A403195AF4 /* SharedUtilities.swift */,
+				1360B812F17FD85C88EF6BA1 /* UniformCubicBSpline.swift */,
+			);
+			name = RecognizeMeShared;
+			sourceTree = "<group>";
+		};
+		5287A99BE0D0BD575B8C8CBB /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				A486FFF494AD6BF6DC9A5BB7 /* AppStates */,
+				B65657EDDA349515DB243A2C /* Engine */,
+				D4CBA2320E6BC2A3FBF5C8BC /* CaptureCoordinator+DemoScenarios.swift */,
+				D30D15C6ED9CC0208697E544 /* CaptureCoordinator.swift */,
+				5469CFFA6DD7064857A22EF9 /* CaptureModels.swift */,
+				89168B5C45B4BB7C68A82814 /* SoundEffectPlayer.swift */,
+			);
+			name = Capture;
+			sourceTree = "<group>";
+		};
+		608856CABE60986CAFECC6D5 /* Tutorial */ = {
+			isa = PBXGroup;
+			children = (
+				FB93B6BFBCD5E1544748AF87 /* CAPackageBridge.swift */,
+				34D9B7FA140F1051A7CF5186 /* FullWidthPillButton.swift */,
+				3FCE281804FB5272BE57241C /* TutorialAnimationView.swift */,
+				A24305DD3630FA7EF8E13770 /* TutorialLayoutConstants.swift */,
+				FC539B7A6A659CC090DDE990 /* TutorialStrings.swift */,
+				2134A37F89490053D5BCE72F /* TutorialView.swift */,
+			);
+			name = Tutorial;
+			sourceTree = "<group>";
+		};
+		6E70A43BB2A86C2FB42ECCF2 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				E495F927DDF1552C7E91BF64 /* Models */,
+				478C09CDF36966C2515021CA /* Packaging */,
+				FD51A362835325345ED38679 /* RecognizeMe */,
+				7E70F2039C281980453AB730 /* RecognizeMeSettings */,
+				4FE078245310B7EDE3CE5308 /* RecognizeMeShared */,
+				D7836E24B5D1D972A77E37FB /* Resources */,
+				3176E2F87BC66AFB7AFDF318 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		72D9984B5F09F265EAB33D9C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B62F036CCB56B22B1EDB6918 /* RecognizeMePrefPane.icns */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		7E70F2039C281980453AB730 /* RecognizeMeSettings */ = {
+			isa = PBXGroup;
+			children = (
+				72D9984B5F09F265EAB33D9C /* Resources */,
+				F6EA5BBB4080313AD8846DEC /* PrefPaneViewModel.swift */,
+				498E9E8AC4E1FE37C8C1B705 /* RecognizeMePrefPane.swift */,
+				2A593BB545FF456F67C91EA5 /* RecognizeMePrefPaneView.swift */,
+			);
+			name = RecognizeMeSettings;
+			sourceTree = "<group>";
+		};
+		7EC87A08CB6E739D406C6060 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8C133F85B740742D8D0A8195 /* ArcFaceCoreMLProvider.swift */,
+				96FB73DEFA8DCF82B094E6B3 /* FaceAligner.swift */,
+				D75238481AF10B58968DEDC9 /* FacePrintTypes.swift */,
+			);
+			name = Models;
+			sourceTree = "<group>";
+		};
+		90CF972BBFEB6E8186B6BD05 /* Boundary */ = {
+			isa = PBXGroup;
+			children = (
+				6EB45A2E9DFF205DDEFDFCBC /* AdjudicationBoundary.swift */,
+			);
+			name = Boundary;
+			sourceTree = "<group>";
+		};
+		A486FFF494AD6BF6DC9A5BB7 /* AppStates */ = {
+			isa = PBXGroup;
+			children = (
+				230B5F6467C5A19D72908E91 /* AppWaitingView.swift */,
+				155B7D39DB40AFB72E8DBD73 /* CardinalPosesTimeoutView.swift */,
+				1C7D97380F9FA61A8B354E6C /* EnrollmentCompleteView.swift */,
+				5E518F2AA81336803E919FCF /* EnrollmentFailureView.swift */,
+			);
+			name = AppStates;
+			sourceTree = "<group>";
+		};
+		B29E2090E3F66F82F6F3C410 /* Pipeline */ = {
+			isa = PBXGroup;
+			children = (
+				B34658874820ABDCD2254024 /* Adjudication */,
+				26B1062C43D91E5AB2E253C5 /* AntiSpoofing */,
+				90CF972BBFEB6E8186B6BD05 /* Boundary */,
+				09690F10E57C71C5CA74D2E4 /* Calibration */,
+				216499EAF4ECAE15979949BB /* Matching */,
+				7EC87A08CB6E739D406C6060 /* Models */,
+				05033E8ED1970033B02D06A6 /* Sessions */,
+				EA6A3EC95AD4DAC87C187997 /* RecognitionPipelineRuntime.swift */,
+			);
+			name = Pipeline;
+			sourceTree = "<group>";
+		};
+		B34658874820ABDCD2254024 /* Adjudication */ = {
+			isa = PBXGroup;
+			children = (
+				678447A723A831D2641EC86B /* EscrowSecretVault.swift */,
+				AB2EB251014A30B9E5F25326 /* TemplateEvolutionAlgorithms.swift */,
+				4750C632C356C0FA9A15D4E6 /* TemplateVault.swift */,
+				F8918CEE34092C95F31E0E1C /* UnlockAdjudicator.swift */,
+			);
+			name = Adjudication;
+			sourceTree = "<group>";
+		};
+		B65657EDDA349515DB243A2C /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				01072084D3CEE25DC132C4B5 /* AmbientLightSensorReader.swift */,
+				F3068E71D75345C7AD59C195 /* FaceCaptureEngine.swift */,
+				8BFC835CA6F3F085E30F364E /* FaceCapturePipelineWorker.swift */,
+				0CACA1A7B3A55621BB5ED801 /* FaceCaptureTypes.swift */,
+				1DD14CF0D52270414DC9B47B /* FaceCropExtractor.swift */,
+				5E36670F8FFDB01EC8C69A35 /* FeedbackArbiter.swift */,
+				11B492A69A9F3D2A1F59B810 /* PoseBucketClassifier.swift */,
+				E51C713A4C7687DD9CFDD0AB /* PoseBucketStore.swift */,
+			);
+			name = Engine;
+			sourceTree = "<group>";
+		};
+		CB6964326C6B0C40F4995877 /* LockScreen */ = {
+			isa = PBXGroup;
+			children = (
+				14E085E78A73236F6B7030BD /* BiometricCarouselTiming.swift */,
+				145E32C74BCDD86BE641C691 /* LAUIBreathingEngine.swift */,
+				0CE3238707DA5BB8D0FC0631 /* LAUIShakeAnimationBuilder.swift */,
+				67DF7D97CF8C64126873A89D /* LockScreenAnimationEngine.swift */,
+				A5D8BF282A58D712FC849765 /* LockScreenCAGlyphViews+Deterministic.swift */,
+				191BE69D9D21FB68FAA53B43 /* LockScreenCAGlyphViews.swift */,
+				0D7B7EC20BC40C9EB2ABD45A /* LockScreenIslandController.swift */,
+				45B6F5D22E5D8D6D237A0F02 /* LockScreenIslandPanelController.swift */,
+				6BFD842FCE83A42B340EB792 /* LockScreenIslandViews.swift */,
+				39A23589932BE38F4645DF2B /* LockScreenNotchGeometry.swift */,
+				0466DBABC6358EED9D8F36FE /* LockScreenSessionMonitor.swift */,
+				D0FDE4180E801990C78330D9 /* LockScreenSoundFeedback.swift */,
+				666CE8B9E40187D097AFB88E /* LockScreenSpaceManager.swift */,
+				ABC6FC095A00888B09EA230B /* SkyLightSpaceBridge.swift */,
+			);
+			name = LockScreen;
+			sourceTree = "<group>";
+		};
+		D27C5E8BCADE34ADDD8E5941 /* FaceGlyph */ = {
+			isa = PBXGroup;
+			children = (
+				EB114B03ACDF7D2C6E104293 /* FaceGlyphView.swift */,
+			);
+			name = FaceGlyph;
+			sourceTree = "<group>";
+		};
+		D7836E24B5D1D972A77E37FB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F2E70EEB8123E6B340C3C022 /* Licenses */,
+				4BC2678586105394C4862226 /* LockScreenCA */,
+				1F0BB25E37433ABF7FACB6E3 /* Models */,
+				B57CAB9FEC4EF2E79FABEDE3 /* Sounds */,
+				5D8753619A5E711DF60962B6 /* faceAnimation_03.ca */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		E495F927DDF1552C7E91BF64 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EDFC3496FFCDDC5FCEDB0E86 /* AntiSpoofLiveness */,
+			);
+			name = Models;
+			sourceTree = "<group>";
+		};
+		EDFC3496FFCDDC5FCEDB0E86 /* AntiSpoofLiveness */ = {
+			isa = PBXGroup;
+			children = (
+				AA4458438935FD111FDA5C00 /* AntiSpoofLiveness.mlpackage */,
+				7227307CFFA4441FB5D1ACD4 /* manifest.json */,
+			);
+			name = AntiSpoofLiveness;
+			sourceTree = "<group>";
+		};
+		FD51A362835325345ED38679 /* RecognizeMe */ = {
+			isa = PBXGroup;
+			children = (
+				2DC78AB1B0363DED2AF9D520 /* Agent */,
+				5287A99BE0D0BD575B8C8CBB /* Capture */,
+				D27C5E8BCADE34ADDD8E5941 /* FaceGlyph */,
+				CB6964326C6B0C40F4995877 /* LockScreen */,
+				3C1AF29EC24366831C493732 /* Notch */,
+				B29E2090E3F66F82F6F3C410 /* Pipeline */,
+				608856CABE60986CAFECC6D5 /* Tutorial */,
+				4BC4495A073AA64D42D1E465 /* Assets.xcassets */,
+				AC95A59EB2DBD3B26E1F355D /* ContentView.swift */,
+				25542B87A2BED89E40DFE4E4 /* InfoPlist.xcstrings */,
+				B9B62EDBC8802DDFD27C9DC8 /* RecognizeMe.entitlements */,
+				3782FB6965170D485669F6BA /* RecognizeMeApp.swift */,
+			);
+			name = RecognizeMe;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		55E9C90530BB40C7000CF126 /* RecognizeMe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC562B5A04664FF11C6D426C /* Build configuration list for PBXNativeTarget "RecognizeMe" */;
+			buildPhases = (
+				0E2E576DE712F0BB1BE17756 /* Verify AntiSpoofLiveness Model SHA-256 */,
+				D1582A9BF68C847135CA75A6 /* Sources */,
+				1D96911DF5C69EDCDA0C90A1 /* Frameworks */,
+				64176C3E5468DA4E28008327 /* Resources */,
+				95426727B30B463DF45453EC /* Verify Compiled Localization Tables */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = RecognizeMe;
+			packageProductDependencies = (
+				D4FD58D69D5568A0E9230450 /* Sparkle */,
+			);
+			productName = RecognizeMe;
+			productReference = 766FA823A33D43962B00A445 /* RecognizeMe.app */;
+			productType = "com.apple.product-type.application";
+		};
+		55E9C90730BB40C7000CF127 /* RecognizeMeSettings */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 531CF53ACAE5FBC44B7177B7 /* Build configuration list for PBXNativeTarget "RecognizeMeSettings" */;
+			buildPhases = (
+				2E14A9B24929E8692AB16533 /* Sources */,
+				0F3D41964B3E1C4A8041A240 /* Frameworks */,
+				82F1D07DD1A31671A78416E0 /* Resources */,
+				9520230A9E5680326B84B9B2 /* Verify Compiled Localization Tables */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = RecognizeMeSettings;
+			packageProductDependencies = ();
+			productName = RecognizeMeSettings;
+			productReference = E83493929732AF029720F4DB /* RecognizeMe.prefPane */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9484988A64C02E4AA9EA8021 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					55E9C90530BB40C7000CF126 = {
+						CreatedOnToolsVersion = 26.0;
+						ProvisioningStyle = Automatic;
+					};
+					55E9C90730BB40C7000CF127 = {
+						CreatedOnToolsVersion = 26.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BEE1607168D4EBCB69E53BCE /* Build configuration list for PBXProject "RecognizeMe" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ar,
+				ca,
+				cs,
+				da,
+				de,
+				el,
+				"en-AU",
+				"en-GB",
+				es,
+				"es-419",
+				fi,
+				fr,
+				"fr-CA",
+				he,
+				hi,
+				hr,
+				hu,
+				id,
+				it,
+				ja,
+				ko,
+				ms,
+				nb,
+				nl,
+				pl,
+				"pt-BR",
+				"pt-PT",
+				ro,
+				ru,
+				sk,
+				sl,
+				sv,
+				th,
+				tr,
+				uk,
+				vi,
+				"zh-HK",
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = 6E70A43BB2A86C2FB42ECCF2 /* Main */;
+			packageReferences = (
+				4D2067F709157509F401BC84 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			productRefGroup = 3176E2F87BC66AFB7AFDF318 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				55E9C90530BB40C7000CF126 /* RecognizeMe */,
+				55E9C90730BB40C7000CF127 /* RecognizeMeSettings */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		64176C3E5468DA4E28008327 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCDEDF106967D7CF219C2AC8 /* Assets.xcassets in Resources */,
+				038229BCEFDF445EDF12557C /* InfoPlist.xcstrings in Resources */,
+				E232E42759F387783DB897EC /* Localizable.xcstrings in Resources */,
+				D818C92366A818AD40CE20B0 /* faceAnimation_03.ca in Resources */,
+				B50A34085DD32B7EB82EB643 /* LockScreenCA in Resources */,
+				CCFCA13C605F823A177B0DDA /* Sounds in Resources */,
+				05F3143D8611C346212ABE13 /* Models in Resources */,
+				6C60A5BC4E4F41A57BBE4F02 /* Licenses in Resources */,
+				BF3E76597F25A3AC73C5ED47 /* AntiSpoofLiveness.mlpackage in Resources */,
+				C1F7E3A8801758B25873D6AC /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		82F1D07DD1A31671A78416E0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7BC2BE58092EA630CED53DFE /* RecognizeMePrefPane.icns in Resources */,
+				63183773D88872C90A995D13 /* Localizable.xcstrings in Resources */,
+				3940A0A2409A72D4ADE02C90 /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0E2E576DE712F0BB1BE17756 /* Verify AntiSpoofLiveness Model SHA-256 */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/Packaging/verify_antispoof_model.sh",
+				"$(SRCROOT)/Models/AntiSpoofLiveness/manifest.json",
+				"$(SRCROOT)/Models/AntiSpoofLiveness/AntiSpoofLiveness.mlpackage/Manifest.json",
+				"$(SRCROOT)/Models/AntiSpoofLiveness/AntiSpoofLiveness.mlpackage/executorch_debug_handle_mapping.json",
+				"$(SRCROOT)/Models/AntiSpoofLiveness/AntiSpoofLiveness.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+				"$(SRCROOT)/Models/AntiSpoofLiveness/AntiSpoofLiveness.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/antispoof_model_verified.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$SRCROOT/Packaging/verify_antispoof_model.sh\" \"$DERIVED_FILE_DIR/antispoof_model_verified.stamp\"\n";
+		};
+		9520230A9E5680326B84B9B2 /* Verify Compiled Localization Tables */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/Tools/verify_localization.py",
+				"$(SRCROOT)/RecognizeMeShared/Localizable.xcstrings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ar.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ca.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/cs.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/da.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/de.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/el.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en-AU.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en-GB.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es-419.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fi.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fr.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fr-CA.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/he.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hi.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hr.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hu.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/id.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/it.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ko.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ms.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/nb.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/nl.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pl.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-BR.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-PT.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ro.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ru.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sk.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sl.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sv.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/th.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/tr.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/uk.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/vi.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-HK.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-Hans.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-Hant.lproj/Localizable.strings",
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/localization_bundle_verified.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/usr/bin/python3 \"$SRCROOT/Tools/verify_localization.py\" --skip-source-checks --strings-only --verify-bundle \"$TARGET_BUILD_DIR/$WRAPPER_NAME\" --stamp \"$DERIVED_FILE_DIR/localization_bundle_verified.stamp\"\n";
+		};
+		95426727B30B463DF45453EC /* Verify Compiled Localization Tables */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/Tools/verify_localization.py",
+				"$(SRCROOT)/RecognizeMeShared/Localizable.xcstrings",
+				"$(SRCROOT)/RecognizeMe/InfoPlist.xcstrings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ar.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ca.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/cs.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/da.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/de.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/el.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en-AU.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en-GB.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es-419.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fi.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fr.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fr-CA.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/he.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hi.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hr.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hu.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/id.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/it.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ko.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ms.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/nb.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/nl.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pl.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-BR.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-PT.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ro.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ru.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sk.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sl.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sv.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/th.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/tr.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/uk.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/vi.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-HK.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-Hans.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-Hant.lproj/Localizable.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ar.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ca.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/cs.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/da.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/de.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/el.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en-AU.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en-GB.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/es-419.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fi.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fr.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/fr-CA.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/he.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hi.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hr.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/hu.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/id.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/it.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ko.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ms.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/nb.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/nl.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pl.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-BR.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-PT.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ro.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ru.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sk.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sl.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/sv.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/th.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/tr.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/uk.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/vi.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-HK.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-Hans.lproj/InfoPlist.strings",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/zh-Hant.lproj/InfoPlist.strings",
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/localization_bundle_verified.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/usr/bin/python3 \"$SRCROOT/Tools/verify_localization.py\" --skip-source-checks --strings-only --verify-bundle \"$TARGET_BUILD_DIR/$WRAPPER_NAME\" --stamp \"$DERIVED_FILE_DIR/localization_bundle_verified.stamp\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2E14A9B24929E8692AB16533 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DDD133EF07D58B11290CE51 /* PrefPaneViewModel.swift in Sources */,
+				C10922DACFDEA06FB5CB0CE8 /* RecognizeMePrefPane.swift in Sources */,
+				C2963F0E03304D0980D5637D /* RecognizeMePrefPaneView.swift in Sources */,
+				F4A0F769EB1824E37290C467 /* AntiSpoofModelManifest.swift in Sources */,
+				C440C17CD6824629CF6BCD11 /* CircularFaceIconRenderer.swift in Sources */,
+				02B658749F41B78358D788D5 /* FaceGlyphPaths.swift in Sources */,
+				79003B3A4A9ADEC9C52FAA3B /* Localization.swift in Sources */,
+				973302766461215A815A483A /* PAMPeerIdentity.swift in Sources */,
+				B697C3708BE7DA92F0924A02 /* RecognizeMeCommandIPC.swift in Sources */,
+				07323CF7346D5EC97494A894 /* RecognizeMeSettingsStore.swift in Sources */,
+				C1D4F5BC5439F1A226E6D050 /* SharedUtilities.swift in Sources */,
+				510AFA63255831E469D4B88D /* UniformCubicBSpline.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1582A9BF68C847135CA75A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FD4C016E6B4572AF890F999 /* AgentPermissionsAndLoginItem.swift in Sources */,
+				8EBBE8131A59ED6557E883CD /* AuthorizationPromptAuthenticator.swift in Sources */,
+				F5757EB58C193802E5C2FBF0 /* AuthorizationPromptCoordinator.swift in Sources */,
+				ECC653E16241EE4702400939 /* AuthorizationPromptHUD.swift in Sources */,
+				B82C6E3784101CADF91B6EE0 /* FirstLaunchSetupView.swift in Sources */,
+				3929A30AC6C632EA97949274 /* LockScreenCameraFeed.swift in Sources */,
+				488C99B8D1BB417CE903AA02 /* LockScreenPasswordInjector.swift in Sources */,
+				B1E7E31AA52747704B2DE28D /* LockScreenUnlockAgent.swift in Sources */,
+				74553DAA4273D57473C57C97 /* LockScreenUnlockGate.swift in Sources */,
+				45885786D215B53D0E7E10BE /* PAMAuthorizationPolicy.swift in Sources */,
+				B1B54E35F490026FE381416C /* PAMAuthorizationService.swift in Sources */,
+				557D196370C1EC9B06CCB2F4 /* PasswordPromptMonitor.swift in Sources */,
+				D4E25C240F78D0FC75F4D127 /* PasswordPromptPolicy.swift in Sources */,
+				09A037AE0B039C76D80D3DE5 /* SparkleUpdateController.swift in Sources */,
+				F56BB5695D68CAC6DCF3B2DE /* AppWaitingView.swift in Sources */,
+				8D57F63D3F59416AE565A350 /* CardinalPosesTimeoutView.swift in Sources */,
+				B9595BB00B65E47CD3B8AC3D /* EnrollmentCompleteView.swift in Sources */,
+				9A0BBC7353943CBE8C70F3B8 /* EnrollmentFailureView.swift in Sources */,
+				C7D34E9046D35CC18011F381 /* CaptureCoordinator+DemoScenarios.swift in Sources */,
+				6539816480189E588D2B0BED /* CaptureCoordinator.swift in Sources */,
+				DA114A10600B56983D555BCC /* CaptureModels.swift in Sources */,
+				99A3639D949AE54A63A5C184 /* AmbientLightSensorReader.swift in Sources */,
+				9E59714060DFD47DE5FC3A02 /* FaceCaptureEngine.swift in Sources */,
+				C38CAD9C79DB3E01AD73FF7E /* FaceCapturePipelineWorker.swift in Sources */,
+				B7ADAFB28C9C00A42F38DF43 /* FaceCaptureTypes.swift in Sources */,
+				EEB145DF47B8E5B25821359D /* FaceCropExtractor.swift in Sources */,
+				58B9F3537F8EE853E99E33A4 /* FeedbackArbiter.swift in Sources */,
+				EDFFD3E53D45299924B64A2F /* PoseBucketClassifier.swift in Sources */,
+				63CC5111FBE5B12F56CE38CC /* PoseBucketStore.swift in Sources */,
+				C2D3AFED197E40EC5F8200D9 /* SoundEffectPlayer.swift in Sources */,
+				B048F1B5C9B0D069730FF723 /* ContentView.swift in Sources */,
+				283A78DA82C374F1ADF24FEA /* FaceGlyphView.swift in Sources */,
+				76B29A3C48C351E90A28D0EB /* BiometricCarouselTiming.swift in Sources */,
+				266F0EC8F4C02047868B4DA7 /* LAUIBreathingEngine.swift in Sources */,
+				BA7E0F987B0D41C2C1273205 /* LAUIShakeAnimationBuilder.swift in Sources */,
+				25785EDBE578C3605DC10A3D /* LockScreenAnimationEngine.swift in Sources */,
+				C4143F06EC57E5CFF3C925E8 /* LockScreenCAGlyphViews+Deterministic.swift in Sources */,
+				8353AB7704092E440B6ED053 /* LockScreenCAGlyphViews.swift in Sources */,
+				E9613552A9FFCF072D29761D /* LockScreenIslandController.swift in Sources */,
+				C41E8D5F59795E392861D047 /* LockScreenIslandPanelController.swift in Sources */,
+				5C3912C2B0A092D16B1EE6AF /* LockScreenIslandViews.swift in Sources */,
+				45FD58D9FD2EE65B278E083B /* LockScreenNotchGeometry.swift in Sources */,
+				19CE453B00E2763BBE086DF4 /* LockScreenSessionMonitor.swift in Sources */,
+				A73CC54AE7C4968E1994CE8A /* LockScreenSoundFeedback.swift in Sources */,
+				6A21427BDB101B77CA127C8B /* LockScreenSpaceManager.swift in Sources */,
+				62CC4CA4EB1D8FC457D97D8A /* SkyLightSpaceBridge.swift in Sources */,
+				74BE31554347BF0799816559 /* CaptureRingAndCheckmarkView.swift in Sources */,
+				A9869292E8B5CC560C935613 /* NotchCaptureView.swift in Sources */,
+				751BCAE418D688760A48C757 /* NotchPanelController.swift in Sources */,
+				8222CE572709A7E45E6608B3 /* NotchPanelShape.swift in Sources */,
+				2FBEE3EA44D2AD1BABA9A180 /* NotchScreenGeometry.swift in Sources */,
+				8088E4F8832EB5CFC018FBCE /* EscrowSecretVault.swift in Sources */,
+				6DDA7FCD89FAEB53039BD814 /* TemplateEvolutionAlgorithms.swift in Sources */,
+				E7FAC10616A02EF61F41BE94 /* TemplateVault.swift in Sources */,
+				0168E76EF6CF1B01F1945647 /* UnlockAdjudicator.swift in Sources */,
+				AA315E1ADBF41B93F5A12BF5 /* AntiSpoofCoreMLProvider.swift in Sources */,
+				1521598A485A8043C0601CED /* AntiSpoofingSlot.swift in Sources */,
+				66B83AFFC54FFED73DD0E6ED /* AdjudicationBoundary.swift in Sources */,
+				2999F9C5E9B4B4753F3B124F /* ProbabilityCalibrator.swift in Sources */,
+				5846D35D64E155E589A9A7A1 /* DualVerdictCoordinator.swift in Sources */,
+				F8640E32427969C3C393A9BD /* IdentityMatcher.swift in Sources */,
+				905F5C2C1D04E829D6843B1E /* ArcFaceCoreMLProvider.swift in Sources */,
+				DAACB129490BDBA3A13A194A /* FaceAligner.swift in Sources */,
+				C95F0606521B1E18ABE829C9 /* FacePrintTypes.swift in Sources */,
+				6EFA1EBD0F9C5D75A472ACE1 /* RecognitionPipelineRuntime.swift in Sources */,
+				91FB40F0CEEC11AAACCD3B31 /* AuthenticationSession.swift in Sources */,
+				E67736A2DB9AED84E29BBB26 /* EnrollmentSession.swift in Sources */,
+				7118097F6B552DF919A1879C /* RecognizeMeApp.swift in Sources */,
+				5E1DFFB2A2C96132D21884EC /* CAPackageBridge.swift in Sources */,
+				A8AB18024604FC0F1960D1B8 /* FullWidthPillButton.swift in Sources */,
+				A14554F79F03D238E6576B3C /* TutorialAnimationView.swift in Sources */,
+				333F216B35163274F6A8C499 /* TutorialLayoutConstants.swift in Sources */,
+				7C207FB140CA196A81AF38E6 /* TutorialStrings.swift in Sources */,
+				6A4575FACB072A77A4C004CC /* TutorialView.swift in Sources */,
+				EE52895BAC68D59D6825C15D /* AntiSpoofModelManifest.swift in Sources */,
+				D0518634766CFCF6039A778D /* CircularFaceIconRenderer.swift in Sources */,
+				B73B379C7C1BD8EC4BBFC807 /* FaceGlyphPaths.swift in Sources */,
+				755DE884120DBFB50C4B2125 /* Localization.swift in Sources */,
+				130C510992F3832F7F455E87 /* PAMPeerIdentity.swift in Sources */,
+				83A3EEC9E4582E2C550909EE /* RecognizeMeCommandIPC.swift in Sources */,
+				042DAEEFD7D7836A72966FEF /* RecognizeMeSettingsStore.swift in Sources */,
+				47F0EA5166D3A8D6A90D8F5C /* SharedUtilities.swift in Sources */,
+				1E6EB602214494835603ED59 /* UniformCubicBSpline.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1237BF6F7AC328D56EB6E088 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = RecognizeMe;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RecognizeMe/RecognizeMe.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				COREML_CODEGEN_LANGUAGE = None;
+				DEVELOPMENT_TEAM = J67932R8V9;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_HARDWARE_CHECKED_POINTER_ARITHMETIC_SLICE = NO;
+				ENABLE_POINTER_AUTHENTICATION = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Packaging/RecognizeMe-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = RecognizeMe;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "RecognizeMe uses the front camera to enroll your face and verify your identity on the lock screen.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Ryo. App code GPL-3.0-only; bundled models & reference assets non-commercial only.";
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/../Frameworks",
+			);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ryo.RecognizeMe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				STRIP_STYLE = all;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3371C0D031BEC2B8AD6D29C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "arm64 arm64e";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = J67932R8V9;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Packaging/RecognizeMeSettings-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@loader_path/../Frameworks",
+			);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				OTHER_LDFLAGS = (
+				"-framework",
+				PreferencePanes,
+			);
+				PRODUCT_BUNDLE_IDENTIFIER = ryo.RecognizeMe.prefPane;
+				PRODUCT_NAME = RecognizeMe;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				STRIP_STYLE = "non-global";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				WRAPPER_EXTENSION = prefPane;
+			};
+			name = Debug;
+		};
+		4CE9D41EBDFC9D6CDAE361D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = RecognizeMe;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RecognizeMe/RecognizeMe.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				COREML_CODEGEN_LANGUAGE = None;
+				DEVELOPMENT_TEAM = J67932R8V9;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_HARDWARE_CHECKED_POINTER_ARITHMETIC_SLICE = NO;
+				ENABLE_POINTER_AUTHENTICATION = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Packaging/RecognizeMe-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = RecognizeMe;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "RecognizeMe uses the front camera to enroll your face and verify your identity on the lock screen.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Ryo. App code GPL-3.0-only; bundled models & reference assets non-commercial only.";
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/../Frameworks",
+			);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ryo.RecognizeMe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				STRIP_STYLE = all;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		79202D6F05A2EB0B50AEA796 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ANALYZER_SECURITY_KEYCHAIN_API = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = J67932R8V9;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+				"DEBUG=1",
+				"$(inherited)",
+			);
+				GCC_TREAT_IMPLICIT_FUNCTION_DECLARATIONS_AS_ERRORS = YES;
+				GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRINGS_FILE_OUTPUT_ENCODING = binary;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BA9524E20EE286DFD03FCC44 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ANALYZER_SECURITY_KEYCHAIN_API = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				DEVELOPMENT_TEAM = J67932R8V9;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_IMPLICIT_FUNCTION_DECLARATIONS_AS_ERRORS = YES;
+				GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRINGS_FILE_OUTPUT_ENCODING = binary;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		EC8BFB88B03AB112FF6F645F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "arm64 arm64e";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = J67932R8V9;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Packaging/RecognizeMeSettings-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@loader_path/../Frameworks",
+			);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				OTHER_LDFLAGS = (
+				"-framework",
+				PreferencePanes,
+			);
+				PRODUCT_BUNDLE_IDENTIFIER = ryo.RecognizeMe.prefPane;
+				PRODUCT_NAME = RecognizeMe;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				STRIP_STYLE = "non-global";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				WRAPPER_EXTENSION = prefPane;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		531CF53ACAE5FBC44B7177B7 /* Build configuration list for RecognizeMeSettings */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3371C0D031BEC2B8AD6D29C1 /* Debug */,
+				EC8BFB88B03AB112FF6F645F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC562B5A04664FF11C6D426C /* Build configuration list for RecognizeMe */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CE9D41EBDFC9D6CDAE361D8 /* Debug */,
+				1237BF6F7AC328D56EB6E088 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BEE1607168D4EBCB69E53BCE /* Build configuration list for project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79202D6F05A2EB0B50AEA796 /* Debug */,
+				BA9524E20EE286DFD03FCC44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4D2067F709157509F401BC84 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D4FD58D69D5568A0E9230450 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D2067F709157509F401BC84 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9484988A64C02E4AA9EA8021 /* Project object */;
+}
